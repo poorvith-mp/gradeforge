@@ -58,16 +58,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Navigation requests -> Cache-first with network fallback to canonical root
+  // 2. Pages -> network first, so site modes, edited text and messages from the admin show at once.
+  //    The cached copy is used only when offline. A 503 (maintenance) is shown as is.
   if (event.request.mode === 'navigate' || event.request.destination === 'document') {
     event.respondWith(
-      caches.match(event.request).then((cached) => {
-        if (cached) return cached;
-        return caches.match(CANONICAL_FALLBACK).then((canonical) => {
-          if (canonical) return canonical;
-          return fetch(event.request).catch(() => caches.match(CANONICAL_FALLBACK));
-        });
-      }).catch(() => caches.match(CANONICAL_FALLBACK))
+      fetch(event.request).then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return res;
+      }).catch(() => caches.match(event.request).then((cached) => cached || caches.match(CANONICAL_FALLBACK)))
     );
     return;
   }

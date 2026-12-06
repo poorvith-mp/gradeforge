@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { siteText } from '../../utils/siteContent';
 
 interface MetaTagsProps {
   title: string;
@@ -8,11 +9,16 @@ interface MetaTagsProps {
 }
 
 export const MetaTags: React.FC<MetaTagsProps> = ({
-  title,
-  description,
+  title: defaultTitle,
+  description: defaultDescription,
   canonicalPath = '',
   schema,
 }) => {
+  // Published page titles and descriptions (keys `page:<path>:title` / `:description`) win over the built-in text.
+  const page = canonicalPath || '/';
+  const title = siteText(`page:${page}:title`, defaultTitle);
+  const description = siteText(`page:${page}:description`, defaultDescription);
+
   useEffect(() => {
     // 1. Set Title
     document.title = title;

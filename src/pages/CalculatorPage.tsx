@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { siteText } from '../utils/siteContent';
 import { useGrade } from '../context/GradeContext';
 import { MetaTags } from '../components/seo/MetaTags';
 import { ScaleSelector } from '../components/calculator/ScaleSelector';
@@ -164,7 +165,7 @@ export const CalculatorPage: React.FC = () => {
             </div>
           </div>
           <p className="text-gpmuted text-sm sm:text-base mt-2 max-w-2xl">
-            Verify the selected scale against your institution’s current official grading scheme. Results update live with each keystroke.
+            <span data-cms="calculator.intro">{siteText('calculator.intro', 'Verify the selected scale against your institution’s current official grading scheme. Results update live with each keystroke.')}</span>
           </p>
         </section>
 

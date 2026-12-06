@@ -1,4 +1,5 @@
 import React from 'react';
+import { siteList, siteText } from '../utils/siteContent';
 import { MetaTags } from '../components/seo/MetaTags';
 import { PRESET_GRADING_SCALES } from '../constants/presets';
 import { HelpCircle, Calculator, CheckCircle2, Globe2, ArrowLeftRight, Sliders } from 'lucide-react';
@@ -51,6 +52,9 @@ export const DocsPage: React.FC = () => {
     ],
   };
 
+  // Published FAQ (plain text) replaces the built-in one below; nothing published keeps it as is.
+  const faq = siteList('docs.faq', ['question', 'answer'] as const);
+
   const regions = Array.from(new Set(PRESET_GRADING_SCALES.map((s) => s.region || 'Standard')));
 
   return (
@@ -65,13 +69,13 @@ export const DocsPage: React.FC = () => {
       <main className="w-[min(1100px,90vw)] mx-auto py-8 sm:py-12">
         <section className="max-w-3xl mb-12">
           <p className="text-xs font-mono font-semibold uppercase tracking-widest text-gpblue mb-1">
-            Documentation & Formulas
+            <span data-cms="docs.eyebrow">{siteText('docs.eyebrow', 'Documentation & Formulas')}</span>
           </p>
           <h1 className="text-3xl sm:text-5xl font-serif font-bold text-ink tracking-tight mb-6">
-            Formulas, schemes & calculation rules.
+            <span data-cms="docs.title">{siteText('docs.title', 'Formulas, schemes & calculation rules.')}</span>
           </h1>
           <p className="text-gpmuted text-base sm:text-lg leading-relaxed">
-            GradeForge follows standard Credit-Based Choice System (CBCS) and international GPA formulas across 16 regional presets and customizable scales. Here is how your SGPA, CGPA, percentage equivalents, and cross-system conversions are computed.
+            <span data-cms="docs.intro">{siteText('docs.intro', 'GradeForge follows standard Credit-Based Choice System (CBCS) and international GPA formulas across 16 regional presets and customizable scales. Here is how your SGPA, CGPA, percentage equivalents, and cross-system conversions are computed.')}</span>
           </p>
         </section>
 
@@ -239,11 +243,19 @@ export const DocsPage: React.FC = () => {
           <div className="flex items-center gap-2 mb-6">
             <HelpCircle className="w-5 h-5 text-gpblue" />
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-ink m-0">
-              Frequently Asked Questions
+              <span data-cms="docs.faq.title">{siteText('docs.faq.title', 'Frequently Asked Questions')}</span>
             </h2>
           </div>
 
-          <div className="space-y-6 divide-y divide-gpline/50">
+          <div data-cms="docs.faq" className="space-y-6 divide-y divide-gpline/50">
+            {faq ? faq.map((item, i) => (
+              <div key={i} className={i === 0 ? 'pt-4 first:pt-0' : 'pt-4'}>
+                <h3 className="text-base font-bold text-ink mb-1.5 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-gpblue shrink-0" /> {item.question}
+                </h3>
+                <p className="text-gpmuted text-xs sm:text-sm leading-relaxed m-0 pl-5">{item.answer}</p>
+              </div>
+            )) : (<>
             <div className="pt-4 first:pt-0">
               <h3 className="text-base font-bold text-ink mb-1.5 flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-gpblue shrink-0" /> Are my grades and onboarding preferences saved if I close the tab?
@@ -297,6 +309,7 @@ export const DocsPage: React.FC = () => {
                 You can submit an open source Pull Request on GitHub. Follow the guide in <a href="https://github.com/poorvith-mp/gradeforge/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" className="text-gpblue underline">CONTRIBUTING.md</a> and provide a link to the official academic regulations document.
               </p>
             </div>
+            </>)}
           </div>
         </section>
       </main>

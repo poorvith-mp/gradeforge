@@ -1,4 +1,5 @@
 import React from 'react';
+import { siteText } from '../../utils/siteContent';
 import { Link, useLocation } from 'react-router-dom';
 
 export const Footer: React.FC = () => {
@@ -10,7 +11,7 @@ export const Footer: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
         <div className="space-y-2">
           <p className="m-0 text-ink/90 font-medium">
-            GradeForge — An academic notebook for SGPA & CGPA calculations.
+            <span data-cms="footer.tagline">{siteText('footer.tagline', 'GradeForge — An academic notebook for SGPA & CGPA calculations.')}</span>
           </p>
           <p className="m-0 text-xs">
             Built by{' '}
@@ -25,7 +26,7 @@ export const Footer: React.FC = () => {
             . Grades and custom scales stay securely inside this browser.
           </p>
           <p className="m-0 text-xs text-gpmuted/80">
-            No analytics service receives grades, calculator entries, or page activity.
+            <span data-cms="footer.privacy">{siteText('footer.privacy', 'Your grades and calculator entries never leave your browser. We only count anonymous page visits.')}</span>
           </p>
         </div>
 

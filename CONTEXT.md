@@ -37,3 +37,9 @@
 
 **Onboarding.** The first-visit quickstart (name, default scale, sample data).
 - Lives in: `QuickstartModal.tsx`; flag `gradepath_onboarded`.
+
+**Site kit.** The shared Worker code from the admin repo that runs in front of the pages: site mode, country blocks, messages, published text, security headers.
+- Lives in: `worker/site-kit.js` (verbatim copy), `worker/index.js`.
+
+**Published text.** Wording changed in the admin and served from `SITE_KV`; with none published, the built-in text shows.
+- Lives in: `public/_kit/content-schema.json`, `src/utils/siteContent.ts` (`siteText`).

@@ -1,0 +1,520 @@
+{
+  "site": "gradeforge",
+  "groups": [
+    {
+      "id": "pages",
+      "title": "Page titles and descriptions",
+      "fields": [
+        {
+          "key": "page:/:title",
+          "label": "Home page title",
+          "type": "text",
+          "default": "GradeForge — SGPA and CGPA Calculator",
+          "max": 70
+        },
+        {
+          "key": "page:/:description",
+          "label": "Home page description",
+          "type": "long",
+          "default": "Calculate credit-weighted SGPA and CGPA with VTU, Anna University, KTU, Mumbai University, 4.0 GPA, or custom grading scales. Fast, private, browser-local.",
+          "max": 200
+        },
+        {
+          "key": "page:/calculator:title",
+          "label": "Calculator page title",
+          "type": "text",
+          "default": "Calculator — GradeForge SGPA and CGPA Calculator",
+          "max": 70
+        },
+        {
+          "key": "page:/calculator:description",
+          "label": "Calculator page description",
+          "type": "long",
+          "default": "Enter subjects, credits, and grades to calculate semester SGPA and cumulative CGPA. Features target planning and multi-university presets.",
+          "max": 200
+        },
+        {
+          "key": "page:/about:title",
+          "label": "About page title",
+          "type": "text",
+          "default": "About — GradeForge",
+          "max": 70
+        },
+        {
+          "key": "page:/about:description",
+          "label": "About page description",
+          "type": "long",
+          "default": "Learn about GradeForge, its privacy-first browser-local architecture, and why it was built as an academic notebook for students.",
+          "max": 200
+        },
+        {
+          "key": "page:/docs:title",
+          "label": "Docs page title",
+          "type": "text",
+          "default": "Formulas & Documentation — GradeForge",
+          "max": 70
+        },
+        {
+          "key": "page:/docs:description",
+          "label": "Docs page description",
+          "type": "long",
+          "default": "Detailed SGPA & CGPA mathematical formulas, 16 regional grading scales, percentage conversion rules (VTU, Mumbai, UGC, 9.5x, German, US 4.0), and FAQ.",
+          "max": 200
+        },
+        {
+          "key": "page:/contact:title",
+          "label": "Support page title",
+          "type": "text",
+          "default": "Support & Feedback — GradeForge",
+          "max": 70
+        },
+        {
+          "key": "page:/contact:description",
+          "label": "Support page description",
+          "type": "long",
+          "default": "Get in touch, suggest university grading schemes, report bugs, or give feedback on GradeForge.",
+          "max": 200
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "title": "Home page",
+      "fields": [
+        {
+          "key": "home.hero.eyebrow",
+          "label": "Hero small heading",
+          "type": "text",
+          "default": "An academic notebook for grade points",
+          "max": 80
+        },
+        {
+          "key": "home.hero.title",
+          "label": "Hero heading",
+          "type": "text",
+          "default": "Calculate SGPA and CGPA without a spreadsheet.",
+          "max": 100
+        },
+        {
+          "key": "home.hero.subtitle",
+          "label": "Hero subheading",
+          "type": "long",
+          "default": "Choose a grading scale, add your semesters and subjects, and see credit-weighted results as you work. All data stays private and stored locally in your browser.",
+          "max": 350
+        },
+        {
+          "key": "home.hero.cta",
+          "label": "Hero button",
+          "type": "text",
+          "default": "Open the calculator",
+          "max": 60
+        },
+        {
+          "key": "home.hero.secondaryCta",
+          "label": "Hero second button",
+          "type": "text",
+          "default": "Read the formula",
+          "max": 60
+        },
+        {
+          "key": "home.steps.1.title",
+          "label": "How it works step 1 heading",
+          "type": "text",
+          "default": "Use your scale",
+          "max": 60
+        },
+        {
+          "key": "home.steps.1.body",
+          "label": "How it works step 1 text",
+          "type": "long",
+          "default": "Start with presets for VTU CBCS, Anna University, KTU, Mumbai University, US 4.0 GPA, or customize your own grade labels and point values.",
+          "max": 300
+        },
+        {
+          "key": "home.steps.2.title",
+          "label": "How it works step 2 heading",
+          "type": "text",
+          "default": "Enter credits & grades",
+          "max": 60
+        },
+        {
+          "key": "home.steps.2.body",
+          "label": "How it works step 2 text",
+          "type": "long",
+          "default": "Only complete rows with positive credits and recognized grades contribute to the weighted formula. Incomplete entries never skew results.",
+          "max": 300
+        },
+        {
+          "key": "home.steps.3.title",
+          "label": "How it works step 3 heading",
+          "type": "text",
+          "default": "Inspect & plan ahead",
+          "max": 60
+        },
+        {
+          "key": "home.steps.3.body",
+          "label": "How it works step 3 text",
+          "type": "long",
+          "default": "Check live SGPA/CGPA updates, test future targets with the What-If planner, export to CSV/JSON, or print a clean academic report card.",
+          "max": 300
+        },
+        {
+          "key": "home.features.eyebrow",
+          "label": "Features section small heading",
+          "type": "text",
+          "default": "Engineered for Students",
+          "max": 60
+        },
+        {
+          "key": "home.features.title",
+          "label": "Features section heading",
+          "type": "text",
+          "default": "Everything you need for academic tracking",
+          "max": 90
+        },
+        {
+          "key": "home.features.1.title",
+          "label": "Feature 1 heading",
+          "type": "text",
+          "default": "Target CGPA / What-If Planner",
+          "max": 60
+        },
+        {
+          "key": "home.features.1.body",
+          "label": "Feature 1 text",
+          "type": "long",
+          "default": "Want to reach an 8.5 or 9.0 CGPA before graduation? GradeForge calculates the exact SGPA you need across remaining semesters.",
+          "max": 300
+        },
+        {
+          "key": "home.features.2.title",
+          "label": "Feature 2 heading",
+          "type": "text",
+          "default": "100% Privacy & Browser Local",
+          "max": 60
+        },
+        {
+          "key": "home.features.2.body",
+          "label": "Feature 2 text",
+          "type": "long",
+          "default": "Zero signups, zero database tracking. All course entries and grades are saved directly into your device's browser localStorage.",
+          "max": 300
+        },
+        {
+          "key": "home.features.3.title",
+          "label": "Feature 3 heading",
+          "type": "text",
+          "default": "Multi-University Presets",
+          "max": 60
+        },
+        {
+          "key": "home.features.3.body",
+          "label": "Feature 3 text",
+          "type": "long",
+          "default": "Built-in grading scales for VTU (CBCS), Anna University, KTU, Mumbai University, JNTU, standard 10-point, and US 4.0 GPA scales.",
+          "max": 300
+        },
+        {
+          "key": "home.features.4.title",
+          "label": "Feature 4 heading",
+          "type": "text",
+          "default": "Printable Report & Data Export",
+          "max": 70
+        },
+        {
+          "key": "home.features.4.body",
+          "label": "Feature 4 text",
+          "type": "long",
+          "default": "Generate clean printable performance records for scholarship applications or export your data to CSV spreadsheets and JSON backups.",
+          "max": 300
+        },
+        {
+          "key": "home.final.title",
+          "label": "Closing call to action heading",
+          "type": "text",
+          "default": "Ready to calculate your GPA?",
+          "max": 60
+        },
+        {
+          "key": "home.final.body",
+          "label": "Closing call to action text",
+          "type": "text",
+          "default": "Get instant calculations with zero setup. Switch grading scales anytime.",
+          "max": 150
+        },
+        {
+          "key": "home.final.cta",
+          "label": "Closing call to action button",
+          "type": "text",
+          "default": "Start Calculating Now",
+          "max": 60
+        }
+      ]
+    },
+    {
+      "id": "calculator",
+      "title": "Calculator page",
+      "fields": [
+        {
+          "key": "calculator.intro",
+          "label": "Intro",
+          "type": "long",
+          "default": "Verify the selected scale against your institution’s current official grading scheme. Results update live with each keystroke.",
+          "max": 300
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About page",
+      "fields": [
+        {
+          "key": "about.eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "default": "About GradeForge",
+          "max": 60
+        },
+        {
+          "key": "about.title",
+          "label": "Heading",
+          "type": "text",
+          "default": "An academic notebook for grade points.",
+          "max": 80
+        },
+        {
+          "key": "about.intro",
+          "label": "Intro",
+          "type": "long",
+          "default": "I built GradeForge for students who want a calculation they can repeat, inspect, and trust without having to configure a new spreadsheet every semester or hand their academic records to proprietary portals.",
+          "max": 450
+        },
+        {
+          "key": "about.principles.1.title",
+          "label": "Principle 1 heading",
+          "type": "text",
+          "default": "Privacy-First by Design",
+          "max": 60
+        },
+        {
+          "key": "about.principles.1.body",
+          "label": "Principle 1 text",
+          "type": "long",
+          "default": "GradeForge does not require an account or login. Your course names, credits, grades, and custom grading schemes are stored in your device's browser local storage.",
+          "max": 350
+        },
+        {
+          "key": "about.principles.2.title",
+          "label": "Principle 2 heading",
+          "type": "text",
+          "default": "Repeatable & Inspectable",
+          "max": 60
+        },
+        {
+          "key": "about.principles.2.body",
+          "label": "Principle 2 text",
+          "type": "long",
+          "default": "Formulas strictly adhere to credit-weighted summation standards used by UGC, AICTE, VTU, Anna University, and global universities.",
+          "max": 300
+        },
+        {
+          "key": "about.principles.3.title",
+          "label": "Principle 3 heading",
+          "type": "text",
+          "default": "Fully Customizable Schemes",
+          "max": 60
+        },
+        {
+          "key": "about.principles.3.body",
+          "label": "Principle 3 text",
+          "type": "long",
+          "default": "Institutions change their grade point scales over time. If your university uses custom grade boundaries (e.g., S=10 or O=10 or 4.0 GPA), you can configure and save your custom scale.",
+          "max": 400
+        },
+        {
+          "key": "about.principles.4.title",
+          "label": "Principle 4 heading",
+          "type": "text",
+          "default": "Zero Ads, Zero Bloat",
+          "max": 60
+        },
+        {
+          "key": "about.principles.4.body",
+          "label": "Principle 4 text",
+          "type": "long",
+          "default": "Built as a focused tool with an academic editorial design. No pop-up advertisements, trackers, or paywalls.",
+          "max": 300
+        },
+        {
+          "key": "about.author.title",
+          "label": "Author heading",
+          "type": "text",
+          "default": "About the Author",
+          "max": 60
+        },
+        {
+          "key": "about.author.body",
+          "label": "Author text",
+          "type": "long",
+          "default": "GradeForge was conceptualized and developed by Poorvith M P. It is open source and freely accessible to students and educators worldwide.",
+          "max": 400
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "title": "Docs page",
+      "fields": [
+        {
+          "key": "docs.eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "default": "Documentation & Formulas",
+          "max": 60
+        },
+        {
+          "key": "docs.title",
+          "label": "Heading",
+          "type": "text",
+          "default": "Formulas, schemes & calculation rules.",
+          "max": 80
+        },
+        {
+          "key": "docs.intro",
+          "label": "Intro",
+          "type": "long",
+          "default": "GradeForge follows standard Credit-Based Choice System (CBCS) and international GPA formulas across 16 regional presets and customizable scales. Here is how your SGPA, CGPA, percentage equivalents, and cross-system conversions are computed.",
+          "max": 500
+        },
+        {
+          "key": "docs.faq.title",
+          "label": "FAQ heading",
+          "type": "text",
+          "default": "Frequently Asked Questions",
+          "max": 60
+        },
+        {
+          "key": "docs.faq",
+          "label": "FAQ",
+          "type": "list",
+          "default": "[{\"question\": \"Are my grades and onboarding preferences saved if I close the tab?\", \"answer\": \"Yes! GradeForge requires zero login and automatically syncs your profile name, selected grading scale, custom scales, and semester subjects into your browser's localStorage. You can re-open the setup wizard anytime using the \\\"Setup Guide\\\" button.\"}, {\"question\": \"Can I export my grades to Excel or backup to another PC?\", \"answer\": \"Yes! In the calculator, click \\\"Backup / Export\\\" to download a JSON file (for complete backup/restore including custom scales) or a CSV spreadsheet (to open in Microsoft Excel, Google Sheets, or Apple Numbers).\"}, {\"question\": \"Can I install GradeForge and use it offline?\", \"answer\": \"Yes! GradeForge is a Progressive Web App (PWA). Click the \\\"Install\\\" icon in your browser address bar on desktop, or \\\"Add to Home Screen\\\" on Android / iOS. It functions 100% offline with zero internet access required.\"}, {\"question\": \"How do shareable plan links work?\", \"answer\": \"Click \\\"Share Calculator\\\" → \\\"Share My Plan\\\" to generate a link containing your semesters and grades encoded in the URL hash (#plan=...). All data stays in the browser URL and is never stored on a server. Anyone opening the link sees a read-only preview that they can choose to copy into their calculator.\"}, {\"question\": \"How do I get an unofficial printable summary or PDF?\", \"answer\": \"Click \\\"Printable Summary\\\" on the calculator page or navigate directly to /print. You can enter your name (stored only locally in your browser) and click \\\"Print / Save as PDF\\\" for a cleanly formatted A4 sheet. Every page includes an official disclaimer watermark.\"}, {\"question\": \"How can I add a regional grading scheme to the official presets?\", \"answer\": \"You can submit an open source Pull Request on GitHub. Follow the guide in CONTRIBUTING.md and provide a link to the official academic regulations document.\"}]",
+          "itemFields": [
+            {
+              "key": "question",
+              "label": "Question",
+              "type": "text"
+            },
+            {
+              "key": "answer",
+              "label": "Answer",
+              "type": "long"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Support page",
+      "fields": [
+        {
+          "key": "contact.eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "default": "Support & Feedback",
+          "max": 60
+        },
+        {
+          "key": "contact.title",
+          "label": "Heading",
+          "type": "text",
+          "default": "Get in touch.",
+          "max": 60
+        },
+        {
+          "key": "contact.intro",
+          "label": "Intro",
+          "type": "long",
+          "default": "Have a question, feedback, or want to see your university's official grading scheme included as a built-in preset? Reach out anytime.",
+          "max": 300
+        },
+        {
+          "key": "contact.github.title",
+          "label": "GitHub card heading",
+          "type": "text",
+          "default": "GitHub Issues & PRs",
+          "max": 60
+        },
+        {
+          "key": "contact.github.body",
+          "label": "GitHub card text",
+          "type": "long",
+          "default": "Found a bug or want to propose a new official preset? Open an issue or pull request on GitHub.",
+          "max": 300
+        },
+        {
+          "key": "contact.github.cta",
+          "label": "GitHub card button",
+          "type": "text",
+          "default": "Open GitHub Issues",
+          "max": 60
+        },
+        {
+          "key": "contact.direct.title",
+          "label": "Direct contact card heading",
+          "type": "text",
+          "default": "Direct Contact",
+          "max": 60
+        },
+        {
+          "key": "contact.direct.body",
+          "label": "Direct contact card text",
+          "type": "text",
+          "default": "For general inquiries, reach out through my personal website or contact email.",
+          "max": 160
+        },
+        {
+          "key": "contact.direct.cta",
+          "label": "Direct contact card button",
+          "type": "text",
+          "default": "Visit poorvithmp.com",
+          "max": 60
+        },
+        {
+          "key": "contact.preset.title",
+          "label": "Preset request heading",
+          "type": "text",
+          "default": "Requesting a University Preset",
+          "max": 70
+        },
+        {
+          "key": "contact.preset.body",
+          "label": "Preset request text",
+          "type": "long",
+          "default": "When requesting a preset, please provide the university name, grading scale (e.g. 10-point CBCS), letter grades, and their exact official grade points.",
+          "max": 350
+        }
+      ]
+    },
+    {
+      "id": "footer",
+      "title": "Footer",
+      "fields": [
+        {
+          "key": "footer.tagline",
+          "label": "Tagline",
+          "type": "text",
+          "default": "GradeForge — An academic notebook for SGPA & CGPA calculations.",
+          "max": 130
+        },
+        {
+          "key": "footer.privacy",
+          "label": "Privacy note",
+          "type": "text",
+          "default": "Your grades and calculator entries never leave your browser. We only count anonymous page visits.",
+          "max": 160
+        }
+      ]
+    }
+  ]
+}

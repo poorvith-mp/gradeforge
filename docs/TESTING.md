@@ -12,9 +12,11 @@
 | `test/print-model.test.mjs` | Print summary data |
 | `test/network-allowlist.test.mjs` | Built bundle only references allowed domains (needs `dist/`) |
 | `test/sw-build.test.mjs`, `sw-logic.test.mjs` | Service worker build output and caching rules |
+| `test/worker.test.mjs` | Worker: security headers and CSP, 503 in maintenance mode, `/robots.txt` stays 200, KV failure serves the site |
+| `test/site-content.test.mjs` | Content schema defaults match the `siteText` fallbacks and page titles in the code |
 | `tests/brand-assets.test.mjs` | Brand assets present |
 
-State on 2026-12-05: 34 tests, all pass.
+State on 2026-12-06: 44 tests, all pass.
 
 ## Rules
 - Math changes: add a test with hand-checked numbers, including edge cases (zero credits, failed grade, empty semester).
