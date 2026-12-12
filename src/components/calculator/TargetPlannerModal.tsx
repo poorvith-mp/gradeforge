@@ -156,7 +156,7 @@ export const TargetPlannerModal: React.FC<TargetPlannerModalProps> = ({ onClose 
               Required SGPA per remaining semester:
             </span>
             <output className="font-serif font-bold text-2xl sm:text-3xl text-gpblue">
-              {planResult.requiredSGPA !== null ? planResult.requiredSGPA.toFixed(2) : '—'}
+              {planResult.requiredSGPA !== null ? planResult.requiredSGPA.toFixed(2) : 'N/A'}
             </output>
           </div>
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { DownloadReport } from '../components/DownloadReport';
 import { loadState, saveState } from '../utils/storage';
 import { buildPrintModel, PRINT_WATERMARK } from '../utils/printModel';
 import type { GradeState } from '../types/grade';
@@ -40,7 +41,7 @@ export const PrintPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-bg text-ink font-sans p-4 sm:p-8 print:p-0 print:bg-white print:text-black">
+    <div className="print-view min-h-screen bg-bg text-ink font-sans p-4 sm:p-8 print:p-0 print:bg-white print:text-black">
       {/* Screen toolbar (hidden on print) */}
       <div className="max-w-4xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden bg-paper p-4 border border-gpline">
         <div className="flex items-center gap-3">
@@ -53,12 +54,13 @@ export const PrintPage: React.FC = () => {
           <span className="text-gpline">|</span>
           <span className="text-xs font-mono text-gpmuted">Printable Unofficial Summary</span>
         </div>
+        <DownloadReport state={state}/>
         <button
           type="button"
           onClick={() => window.print()}
           className="inline-flex items-center gap-1.5 px-4 py-2 border border-gpblue bg-gpblue text-white text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer shadow-sm"
         >
-          <Printer className="w-4 h-4" /> Print / Save as PDF
+          <Printer className="w-4 h-4" /> Print
         </button>
       </div>
 
@@ -72,7 +74,7 @@ export const PrintPage: React.FC = () => {
                 Academic Performance Summary
               </h1>
               <p className="text-xs font-mono text-gpmuted print:text-gray-600 mt-1">
-                Self-computed grade evaluation report · Non-official student document
+                Unofficial grade summary
               </p>
             </div>
             <div className="text-right font-mono text-xs text-gpmuted print:text-gray-600">
@@ -89,15 +91,15 @@ export const PrintPage: React.FC = () => {
             <span className="text-xs font-mono uppercase text-gpmuted print:text-gray-600 font-bold">Student Name:</span>
             <div className="print:hidden flex-1 max-w-sm">
               <input
-                type="text"
+                type="text" aria-label="Student name" maxLength={100}
                 value={studentName}
                 onChange={(e) => setStudentName(e.target.value)}
-                placeholder="Enter your name (optional, stored locally)"
+                placeholder="Optional name"
                 className="w-full px-2.5 py-1 text-xs font-sans border border-gpline bg-bg text-ink focus:outline-none focus-visible:ring-1 focus-visible:ring-gpblue"
               />
             </div>
             <span className="hidden print:inline text-sm font-bold font-serif">
-              {studentName.trim() || '—'}
+              {studentName.trim() || 'N/A'}
             </span>
           </div>
         </header>
@@ -112,7 +114,7 @@ export const PrintPage: React.FC = () => {
                 </h2>
                 <div className="text-xs font-mono text-gpmuted print:text-gray-700 space-x-3">
                   <span>Credits: <strong>{sem.totalCredits}</strong></span>
-                  <span>SGPA: <strong className="text-gpblue print:text-black">{sem.sgpa !== null ? sem.sgpa.toFixed(2) : '—'}</strong></span>
+                  <span>SGPA: <strong className="text-gpblue print:text-black">{sem.sgpa !== null ? sem.sgpa.toFixed(2) : 'N/A'}</strong></span>
                 </div>
               </div>
 
@@ -129,9 +131,9 @@ export const PrintPage: React.FC = () => {
                   {sem.subjects.map((sub) => (
                     <tr key={sub.id} className="border-b border-gpline/40 print:border-gray-200">
                       <td className="py-1.5 pr-4 font-sans text-ink print:text-black">{sub.name}</td>
-                      <td className="py-1.5 px-3 text-center">{sub.credits !== '' ? sub.credits : '—'}</td>
-                      <td className="py-1.5 px-3 text-center font-bold text-gpblue print:text-black">{sub.gradeLabel || '—'}</td>
-                      <td className="py-1.5 pl-3 text-right">{sub.gradePoint !== null ? sub.gradePoint : '—'}</td>
+                      <td className="py-1.5 px-3 text-center">{sub.credits !== '' ? sub.credits : 'N/A'}</td>
+                      <td className="py-1.5 px-3 text-center font-bold text-gpblue print:text-black">{sub.gradeLabel || 'N/A'}</td>
+                      <td className="py-1.5 pl-3 text-right">{sub.gradePoint !== null ? sub.gradePoint : 'N/A'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -149,7 +151,7 @@ export const PrintPage: React.FC = () => {
             <div className="p-3 bg-paper print:bg-transparent border border-gpline print:border-gray-400">
               <span className="text-[10px] uppercase text-gpmuted print:text-gray-600 block">Overall CGPA</span>
               <span className="text-2xl font-serif font-bold text-gpblue print:text-black mt-1 block">
-                {model.cgpa !== null ? model.cgpa.toFixed(2) : '—'}
+                {model.cgpa !== null ? model.cgpa.toFixed(2) : 'N/A'}
               </span>
             </div>
             <div className="p-3 bg-paper print:bg-transparent border border-gpline print:border-gray-400">
@@ -159,7 +161,7 @@ export const PrintPage: React.FC = () => {
               </span>
             </div>
             <div className="p-3 bg-paper print:bg-transparent border border-gpline print:border-gray-400">
-              <span className="text-[10px] uppercase text-gpmuted print:text-gray-600 block">Equivalent Percentage</span>
+              <span className="text-[10px] uppercase text-gpmuted print:text-gray-600 block">Estimated percentage</span>
               <span className="text-xl font-serif font-bold text-ink print:text-black mt-1 block">
                 {model.percentageString}
               </span>

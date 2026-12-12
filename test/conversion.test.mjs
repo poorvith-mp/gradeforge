@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import { PRESET_GRADING_SCALES } from '../src/constants/presets.ts';
 import { convertAcrossSystems, convertToAllMajorSystems } from '../src/utils/conversion.ts';
 
-test('preset grading scales include 16 general regional systems across 4 regions', () => {
-  assert.equal(PRESET_GRADING_SCALES.length, 16);
+test('preset grading scales include 18 general regional systems across 4 regions', () => {
+  assert.equal(PRESET_GRADING_SCALES.length, 18);
   const ids = new Set(PRESET_GRADING_SCALES.map((s) => s.id));
   for (const expectedId of [
+    'presidency-univ',
+    'mit-5',
     'vtu',
     'anna-univ',
     'generic-10',

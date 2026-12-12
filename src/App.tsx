@@ -16,7 +16,7 @@ export const App: React.FC = () => {
     <ThemeProvider>
       <GradeProvider>
         <BrowserRouter>
-          <div className="min-h-screen flex flex-col bg-bg text-ink selection:bg-gpwash selection:text-gpblue transition-colors duration-150">
+          <div className="min-h-screen flex flex-col bg-bg text-ink selection:bg-gpwash selection:text-gpblue">
             <Header />
             <div className="flex-grow">
               <Routes>
@@ -27,6 +27,7 @@ export const App: React.FC = () => {
                 <Route path="/print.html" element={<Navigate to="/print" replace />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/about.html" element={<Navigate to="/about" replace />} />
+                <Route path="/guide" element={<Navigate to="/docs#guide" replace />} />
                 <Route path="/docs" element={<DocsPage />} />
                 <Route path="/docs.html" element={<Navigate to="/docs" replace />} />
                 <Route path="/contact" element={<ContactPage />} />

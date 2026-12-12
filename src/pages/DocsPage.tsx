@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React from 'react';
 import { siteList, siteText } from '../utils/siteContent';
 import { MetaTags } from '../components/seo/MetaTags';
@@ -60,24 +61,46 @@ export const DocsPage: React.FC = () => {
   return (
     <>
       <MetaTags
-        title="Formulas & Documentation — GradeForge"
-        description="Detailed SGPA & CGPA mathematical formulas, 16 regional grading scales, percentage conversion rules (VTU, Mumbai, UGC, 9.5x, German, US 4.0), and FAQ."
+        title="Formulas & Documentation | GradeForge"
+        description="Detailed SGPA & CGPA mathematical formulas, 18 regional grading scales, percentage conversion rules (VTU, Mumbai, UGC, 9.5x, German, US 4.0), and FAQ."
         canonicalPath="/docs"
         schema={faqSchema}
       />
 
-      <main className="w-[min(1100px,90vw)] mx-auto py-8 sm:py-12">
+      <main className="docs-page w-[min(1100px,90vw)] mx-auto py-8 sm:py-12">
         <section className="max-w-3xl mb-12">
           <p className="text-xs font-mono font-semibold uppercase tracking-widest text-gpblue mb-1">
-            <span data-cms="docs.eyebrow">{siteText('docs.eyebrow', 'Documentation & Formulas')}</span>
+            <span data-cms="docs.eyebrow">{siteText('docs.eyebrow', 'Documentation')}</span>
           </p>
           <h1 className="text-3xl sm:text-5xl font-serif font-bold text-ink tracking-tight mb-6">
-            <span data-cms="docs.title">{siteText('docs.title', 'Formulas, schemes & calculation rules.')}</span>
+            <span data-cms="docs.title">{siteText('docs.title', 'GradeForge guide and formulas')}</span>
           </h1>
           <p className="text-gpmuted text-base sm:text-lg leading-relaxed">
-            <span data-cms="docs.intro">{siteText('docs.intro', 'GradeForge follows standard Credit-Based Choice System (CBCS) and international GPA formulas across 16 regional presets and customizable scales. Here is how your SGPA, CGPA, percentage equivalents, and cross-system conversions are computed.')}</span>
+            <span data-cms="docs.intro">{siteText('docs.intro', 'Follow a worked example, check how your GPA is calculated and find your university’s grading scale.')}</span>
           </p>
+          <nav className="doc-jumps" aria-label="On this page">
+            <Link to="#guide">Quick start</Link><Link to="#formulas">Formulas</Link>
+            <Link to="#grading-scales">Scales</Link><Link to="#questions">FAQ</Link>
+          </nav>
         </section>
+        <section id="guide" className="guide max-w-4xl">
+    <h2>Calculate your first GPA</h2>
+    <p>Keep your grade sheet handy. You’ll need the credit value and final grade for each subject.</p>
+    <h3>1. Check your scale</h3>
+    <p>Open Calculate and choose your university. Compare the letters and points with your handbook. If they differ, create a custom scale.</p>
+    <p>At Presidency University, select your 2026 to 2030 B.Tech branch, semester and cycle. Review the courses against your timetable. After you add them, choose each awarded grade. Noncredit courses appear only in the review. Rename elective slots to match your registered subjects.</p>
+    <h3>2. Enter one semester</h3>
+    <p>Enter each course once. For example, on the VTU CBCS scale, an A earns 9 points and a B earns 8.</p>
+    <table><thead><tr><th>Subject</th><th>Credits</th><th>Grade</th><th>Points</th></tr></thead>
+      <tbody><tr><td>Maths</td><td>4</td><td>A</td><td>36</td></tr>
+      <tr><td>Physics</td><td>3</td><td>B</td><td>24</td></tr></tbody></table>
+    <p>Divide the 60 weighted points by 7 credits. Your SGPA is <strong>8.57 out of 10</strong>.</p>
+    <h3>3. Check your cumulative result</h3>
+    <p>Add each remaining semester. The calculator weights each semester by its credits. Check the number of counted subjects before saving your report.</p>
+    <p>Save a JSON backup to move your grades to another browser. Select Download PDF in Your results to save an unofficial report.</p>
+    <Link className="guide-link" to="/calculator">Open calculator →</Link>
+        </section>
+        <div id="formulas" />
 
         {/* SGPA Formula Card */}
         <section className="p-6 sm:p-8 border border-gpline bg-paper max-w-4xl mb-8">
@@ -163,7 +186,7 @@ export const DocsPage: React.FC = () => {
           </div>
         </section>
 
-        {/* All 16 Built-in Regional Grading Scales */}
+        <div id="grading-scales" />
         <section className="p-6 sm:p-8 border border-gpline bg-paper max-w-4xl mb-8">
           <div className="flex items-center gap-2 mb-4">
             <Globe2 className="w-5 h-5 text-gpblue" />
@@ -239,7 +262,7 @@ export const DocsPage: React.FC = () => {
         </section>
 
         {/* Frequently Asked Questions */}
-        <section className="p-6 sm:p-8 border border-gpline bg-paper max-w-4xl">
+        <section id="questions" className="p-6 sm:p-8 border border-gpline bg-paper max-w-4xl">
           <div className="flex items-center gap-2 mb-6">
             <HelpCircle className="w-5 h-5 text-gpblue" />
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-ink m-0">
@@ -297,7 +320,7 @@ export const DocsPage: React.FC = () => {
                 <CheckCircle2 className="w-4 h-4 text-gpblue shrink-0" /> How do I get an unofficial printable summary or PDF?
               </h3>
               <p className="text-gpmuted text-xs sm:text-sm leading-relaxed m-0 pl-5">
-                Click <strong>"Printable Summary"</strong> on the calculator page or navigate directly to <code className="bg-gpwash px-1">/print</code>. You can enter your name (stored only locally in your browser) and click "Print / Save as PDF" for a cleanly formatted A4 sheet. Every page includes an official disclaimer watermark.
+                In Your results, choose Download PDF to save a report on this device. Use Printable Summary to add your name or print a copy. Each page is marked unofficial.
               </p>
             </div>
 

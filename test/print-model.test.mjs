@@ -30,7 +30,7 @@ test('buildPrintModel builds complete model for populated state', () => {
   const model = buildPrintModel(state, '2026-09-12');
   assert.equal(model.empty, false);
   assert.equal(model.studentName, 'Alan Turing');
-  assert.equal(model.scaleName, 'VTU (10-point) — CBCS');
+  assert.equal(model.scaleName, 'VTU (10-point) | CBCS');
   assert.match(model.scaleProvenance, /Verified 2026-09-01/);
   assert.equal(model.semesters.length, 1);
   assert.equal(model.semesters[0].totalCredits, 8);

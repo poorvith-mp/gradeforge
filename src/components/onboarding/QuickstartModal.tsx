@@ -1,251 +1,166 @@
-import React, { useState } from 'react';
+import { ask } from '../../utils/ask';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, X } from 'lucide-react';
 import { useGrade } from '../../context/GradeContext';
 import { PRESET_GRADING_SCALES } from '../../constants/presets';
+import { programmes, makeSemester } from '../../constants/presidency';
 import { setOnboardingCompleted } from '../../utils/storage';
-import { Sparkles, Plus, Upload, Check, GraduationCap, X } from 'lucide-react';
 import { CustomScaleModal } from '../calculator/CustomScaleModal';
 
-interface QuickstartModalProps {
+interface Props {
   isOpen: boolean;
   onClose: () => void;
   onOpenImport: () => void;
 }
 
-export const QuickstartModal: React.FC<QuickstartModalProps> = ({
-  isOpen,
-  onClose,
-  onOpenImport,
-}) => {
-  const { state, setSelectedScaleId, updateProfileName, loadSampleData, addSemester } = useGrade();
-  const [step, setStep] = useState<number>(1);
-  const [studentName, setStudentName] = useState<string>(state.profile?.name || '');
-  const [isCustomModalOpen, setIsCustomModalOpen] = useState<boolean>(false);
+const presidency = PRESET_GRADING_SCALES.find(s => s.id === 'presidency-univ')!;
+const scales = [presidency, ...PRESET_GRADING_SCALES.filter(s => s !== presidency)];
 
-  if (!isOpen) return null;
+export function QuickstartModal(props: Props) {
+  return props.isOpen ? <Setup {...props}/> : null;
+}
 
-  const commitName = () => {
-    updateProfileName(studentName);
-  };
+function Setup({ onClose, onOpenImport }: Props) {
+  const { state, importBackupState, loadSampleData, activeScale } = useGrade();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const fresh = state.semesters.length === 0;
+  const [error, setError] = useState('');
+  const [step, setStep] = useState(1);
+  const [name, setName] = useState(state.profile?.name || '');
+  const [scale, setScale] = useState(fresh && activeScale.id === 'vtu' ? presidency : activeScale);
+  const [subject, setSubject] = useState('');
+  const [credits, setCredits] = useState('3');
+  const [grade, setGrade] = useState('');
+  const [custom, setCustom] = useState(false);
+  const [branch, setBranch] = useState('');
+  const [term, setTerm] = useState('');
+  const [cycle, setCycle] = useState('');
+  const pu = scale.id === presidency.id;
+  const programme = programmes.find(p => p.name === branch);
+  const choices = programme?.grids.filter(g => g.semester === Number(term)) || [];
+  const grid = choices.length === 1 ? choices[0] : choices.find(g => g.cycle === cycle);
+  const manual = !pu || branch === 'manual';
+  const total = grid?.courses.reduce((sum,[,weight]) => sum + weight,0);
+  const allScales = [...scales,...state.customScales];
+  const semesterName = grid && ('Semester ' + grid.semester + (grid.cycle ? ' · ' + grid.cycle : ''));
+  const duplicate = state.semesters.some(s => s.name === semesterName);
 
-  const handleFinish = (action: 'sample' | 'blank' | 'import') => {
-    commitName();
+  useEffect(() => {
+    const el = dialog.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  useEffect(() => {
+    dialog.current?.scrollTo(0,0);
+    dialog.current?.querySelector('h2')?.focus({preventScroll:true});
+  }, [step]);
+  useEffect(() => {
+    if (activeScale.isCustom) { setScale(activeScale); setGrade(''); }
+  }, [activeScale]);
+
+  const dismiss = () => {
     setOnboardingCompleted(true);
-    if (action === 'sample') {
-      loadSampleData();
-    } else if (action === 'blank') {
-      if (state.semesters.length === 0) {
-        addSemester('Semester 1');
-      }
-    } else if (action === 'import') {
-      onClose();
-      onOpenImport();
-      return;
-    }
     onClose();
   };
-
-  const allScales = [...state.customScales, ...PRESET_GRADING_SCALES];
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
-      <div
-        className="w-full max-w-lg bg-paper border border-gpline shadow-2xl p-6 sm:p-7 relative max-h-[90vh] overflow-y-auto"
-        role="dialog"
-        aria-labelledby="quickstart-title"
-      >
-        {/* Close button */}
-        <button
-          type="button"
-          onClick={() => {
-            commitName();
-            setOnboardingCompleted(true);
-            onClose();
-          }}
-          className="absolute top-4 right-4 p-1 text-gpmuted hover:text-ink transition-colors cursor-pointer"
-          aria-label="Skip onboarding"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-5">
-          <div className="p-2.5 bg-gpwash border border-gpline text-gpblue">
-            <GraduationCap className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-[11px] font-mono text-gpblue uppercase tracking-wider m-0">
-              Welcome to GradeForge
-            </p>
-            <h2 id="quickstart-title" className="text-xl sm:text-2xl font-serif font-bold text-ink m-0">
-              Set Up Your Calculator
-            </h2>
-          </div>
-        </div>
-
-        {/* Step Indicator */}
-        <div className="flex items-center gap-2 mb-5 border-b border-gpline pb-3 text-xs font-mono">
-          <span className={`px-2 py-0.5 ${step === 1 ? 'bg-gpblue text-white font-bold' : 'text-gpmuted'}`}>
-            1. Profile & Scheme
-          </span>
-          <span className="text-gpmuted">→</span>
-          <span className={`px-2 py-0.5 ${step === 2 ? 'bg-gpblue text-white font-bold' : 'text-gpmuted'}`}>
-            2. Choose Starting Point
-          </span>
-        </div>
-
-        {step === 1 && (
-          <div className="space-y-4">
-            <div>
-              <label
-                htmlFor="onboarding-student-name"
-                className="block text-xs font-mono font-semibold text-ink uppercase tracking-wider mb-1"
-              >
-                Your Name (Optional — saved locally in browser)
-              </label>
-              <input
-                id="onboarding-student-name"
-                type="text"
-                value={studentName}
-                onChange={(e) => setStudentName(e.target.value)}
-                placeholder="e.g. Poorvith M P"
-                maxLength={100}
-                className="w-full px-3 py-2 border border-gpline bg-bg text-ink rounded-none text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-gpgold"
-              />
+  const finish = async () => {
+    if (!manual && !grid) return;
+    if (!manual && state.semesters.length >= 24) {
+      await ask('Semester limit reached', 'This calculator supports up to 24 semesters. Export a backup before removing any entries.');
+      return;
+    }
+    if (!fresh && scale.id !== activeScale.id && !(await ask('Change the grading scale?', 'All semesters will be recalculated. Unmatched grades will be excluded.', 'Change scale'))) return;
+    if (!manual && duplicate && !(await ask('Add a duplicate semester?', 'You already have this semester. Both copies will count toward your CGPA.', 'Add copy'))) return;
+    const id = crypto.randomUUID();
+    const semester = !manual && grid ? makeSemester(grid) : fresh ? {
+      id, name: 'Semester 1',
+      subjects: [{ id: id + '-1', name: subject.trim() || 'Subject 1', credits: Number(credits), gradeLabel: grade }],
+    } : null;
+    importBackupState({
+      ...state, selectedScaleId: scale.id,
+      profile: name.trim() ? { name: name.trim() } : undefined,
+      semesters: semester ? [...state.semesters, semester] : state.semesters,
+    });
+    dismiss();
+    if (semester) requestAnimationFrame(() => document.getElementById(semester.id)?.scrollIntoView({block:'start'}));
+  };
+  return <dialog className="setup" ref={dialog} onCancel={e => { if (custom) { e.preventDefault(); setCustom(false); } else dismiss(); }} aria-labelledby="setup-title">
+    <form noValidate onChange={() => setError('')} onSubmit={e => {
+      e.preventDefault();
+      const invalid = e.currentTarget.querySelector<HTMLInputElement | HTMLSelectElement>(':invalid');
+      if (invalid) {
+        const message = step === 1
+          ? !branch ? 'Choose a branch or select manual entry.' : !term ? 'Choose a semester.' : 'Choose your cycle.'
+          : invalid.type === 'number' ? 'Enter 0.5 to 30 credits in steps of 0.5.' : 'Select your grade.';
+        setError(message);
+        invalid.focus();
+        return;
+      }
+      if (step === 1) setStep(2);
+      else finish();
+    }}>
+      <div className="setup-line"><span>Step {step} of 2</span>
+        <button type="button" aria-label="Skip onboarding" onClick={dismiss}><X size={19}/></button></div>
+      <progress value={step} max={2} aria-label="Setup progress"/>
+      <h2 id="setup-title" tabIndex={-1}>{step === 1 ? 'Choose your grading scale' : manual ? fresh ? 'Add your first subject' : 'Review your settings' : 'Review your subjects'}</h2>
+      {step === 1 && <>
+        <label>Grading scale<select value={scale.id} onChange={e => {
+          setScale(allScales.find(s => s.id === e.target.value)!);
+          setGrade('');
+        }}>{allScales.map(s => <option key={s.id} value={s.id}>{s.id === presidency.id ? 'Presidency University (10 pt)' : s.name}</option>)}</select></label>
+        {pu && <>
+          <label>Branch · B.Tech 2026 to 2030<select required value={branch} onChange={e => {setBranch(e.target.value); setTerm(''); setCycle('');}}>
+            <option value="">Select your branch</option>
+            {programmes.map(p => <option key={p.name}>{p.name}</option>)}
+            <option value="manual">Other branch or batch · Enter manually</option>
+          </select></label>
+          {programme && <div className="setup-pair">
+            <label>Semester<select required value={term} onChange={e => {setTerm(e.target.value); setCycle('');}}>
+              <option value="">Select</option>
+              {Array.from({length:8},(_,i) => <option key={i} value={i+1}>{i+1}</option>)}
+            </select></label>
+            {choices[0]?.cycle && <label>Cycle<select required value={grid?.cycle || cycle} onChange={e => setCycle(e.target.value)}>
+              {choices.length > 1 && <option value="">Select</option>}
+              {choices.map(g => <option key={g.cycle}>{g.cycle}</option>)}
+            </select></label>}
+          </div>}
+        </>}
+        <div className="point-key">{scale.grades.map(g => <span key={g.label}>{g.label} = {g.point}</span>)}</div>
+        <button type="button" onClick={() => setCustom(true)}>Create a custom scale</button>
+      </>}
+      {step === 2 && <>
+        {!manual && grid && programme ? <>
+          <p>{programme.name} · {semesterName}</p>
+          <div className="course-total"><strong>{total} credits</strong><a href={programme.source} target="_blank" rel="noreferrer">Official curriculum ↗</a></div>
+          {grid.alternate && <p className="cycle-note">Suggested order. The 2026 CSE grid lists chemistry first. This alternate order swaps the science courses. Check it against your timetable before adding.</p>}
+          <ul className="course-list">{grid.courses.map(([code,weight,title]) => <li key={code || title}>
+            <span><small>{code || 'Choose elective'}</small>{title}</span><strong>{weight ? weight + ' cr' : 'Noncredit'}</strong>
+          </li>)}</ul>
+          <p>Only credit courses are added. Select your actual grades next. You can rename electives and edit credits.</p>
+        </> : <>
+          <p>{scale.name}. This scale applies to all semesters.</p>
+          {fresh && <>
+            <label>Subject<input value={subject} onChange={e => setSubject(e.target.value)} maxLength={100} placeholder="e.g. Mathematics"/></label>
+            <div className="setup-pair">
+              <label>Credits<input type="number" min="0.5" step="0.5" max="30" required value={credits} onChange={e => setCredits(e.target.value)}/></label>
+              <label>Grade<select value={grade} onChange={e => setGrade(e.target.value)} required>
+                <option value="">Select</option>
+                {scale.grades.map(g => <option key={g.label} value={g.label}>{g.label} ({g.point})</option>)}
+              </select></label>
             </div>
-
-            <div className="flex items-center justify-between">
-              <p className="text-xs sm:text-sm text-gpmuted m-0">
-                Select your grading scheme or create a custom scale:
-              </p>
-              <button
-                type="button"
-                onClick={() => setIsCustomModalOpen(true)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold border border-gpline bg-paper hover:bg-gpwash text-gpblue shrink-0 cursor-pointer"
-              >
-                <Plus className="w-3.5 h-3.5" /> Custom Scale
-              </button>
-            </div>
-
-            <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
-              {allScales.map((scale) => {
-                const isSelected = state.selectedScaleId === scale.id;
-                return (
-                  <button
-                    key={scale.id}
-                    type="button"
-                    onClick={() => setSelectedScaleId(scale.id)}
-                    className={`w-full text-left p-3 border transition-colors flex items-center justify-between cursor-pointer ${
-                      isSelected
-                        ? 'border-gpblue bg-gpwash/60 text-ink'
-                        : 'border-gpline bg-bg/40 text-ink/80 hover:bg-bg hover:border-gpline'
-                    }`}
-                  >
-                    <div>
-                      <strong className="block text-sm font-sans">
-                        {scale.name} {scale.isCustom ? '(Custom)' : ''}
-                      </strong>
-                      <span className="text-xs font-mono text-gpmuted">{scale.description}</span>
-                    </div>
-                    {isSelected && <Check className="w-4 h-4 text-gpblue shrink-0 ml-2" />}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="pt-3 border-t border-gpline flex justify-end">
-              <button
-                type="button"
-                onClick={() => {
-                  commitName();
-                  setStep(2);
-                }}
-                className="px-5 py-2 text-xs font-bold border border-gpblue bg-gpblue text-white hover:opacity-90 cursor-pointer"
-              >
-                Next: Select Mode →
-              </button>
-            </div>
-          </div>
-        )}
-
-        {step === 2 && (
-          <div className="space-y-4">
-            <p className="text-xs sm:text-sm text-gpmuted m-0">
-              How would you like to start your notebook session? All entries save automatically to your browser with zero login required.
-            </p>
-
-            <div className="grid grid-cols-1 gap-3">
-              <button
-                type="button"
-                onClick={() => handleFinish('sample')}
-                className="p-4 border border-gpline hover:border-gpblue bg-bg/30 hover:bg-gpwash/40 text-left transition-colors cursor-pointer group"
-              >
-                <div className="flex items-center gap-2 mb-1">
-                  <Sparkles className="w-4 h-4 text-gpgold" />
-                  <strong className="text-sm font-sans text-ink group-hover:text-gpblue">
-                    Load Sample Semesters (VTU Demo)
-                  </strong>
-                </div>
-                <p className="text-xs text-gpmuted m-0 font-sans">
-                  Populate with 3 sample engineering semesters to see live SGPA, progression charts, and CGPA formulas immediately.
-                </p>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleFinish('blank')}
-                className="p-4 border border-gpline hover:border-gpblue bg-bg/30 hover:bg-gpwash/40 text-left transition-colors cursor-pointer group"
-              >
-                <div className="flex items-center gap-2 mb-1">
-                  <Plus className="w-4 h-4 text-gpblue" />
-                  <strong className="text-sm font-sans text-ink group-hover:text-gpblue">
-                    Start Blank Notebook
-                  </strong>
-                </div>
-                <p className="text-xs text-gpmuted m-0 font-sans">
-                  Begin with a clean canvas and add your actual semester subjects and credits one-by-one.
-                </p>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleFinish('import')}
-                className="p-4 border border-gpline hover:border-gpblue bg-bg/30 hover:bg-gpwash/40 text-left transition-colors cursor-pointer group"
-              >
-                <div className="flex items-center gap-2 mb-1">
-                  <Upload className="w-4 h-4 text-gpblue" />
-                  <strong className="text-sm font-sans text-ink group-hover:text-gpblue">
-                    Restore Previous JSON Backup
-                  </strong>
-                </div>
-                <p className="text-xs text-gpmuted m-0 font-sans">
-                  Restore your saved semesters and custom grading scales from another browser or device.
-                </p>
-              </button>
-            </div>
-
-            <div className="pt-3 border-t border-gpline flex justify-between items-center">
-              <button
-                type="button"
-                onClick={() => setStep(1)}
-                className="px-3 py-1.5 text-xs font-mono text-gpmuted hover:text-ink cursor-pointer"
-              >
-                ← Back
-              </button>
-              <button
-                type="button"
-                onClick={() => handleFinish('blank')}
-                className="px-4 py-2 text-xs font-bold border border-gpline bg-paper hover:bg-bg text-ink cursor-pointer"
-              >
-                Skip & Start Blank
-              </button>
-            </div>
-          </div>
-        )}
-
-        {isCustomModalOpen && (
-          <CustomScaleModal onClose={() => setIsCustomModalOpen(false)} />
-        )}
+          </>}
+        </>}
+        <label>Name for printed reports (optional)<input value={name} onChange={e => setName(e.target.value)} placeholder="Your name" maxLength={100}/></label>
+      </>}
+      {error && <p role="alert" className="setup-error">{error}</p>}
+      <div className="setup-actions">
+        {step > 1 && <button type="button" onClick={() => {setStep(1); setError('');}}>Back</button>}
+        <button className="primary" type="submit">{step === 1 ? manual ? 'Continue' : 'Review subjects' : !manual ? 'Add semester' : fresh ? 'See my GPA' : 'Save settings'} <ArrowRight size={17}/></button>
       </div>
-    </div>
-  );
-};
+      {step === 1 && <div className="setup-options">
+        {fresh && <button type="button" onClick={() => { loadSampleData(); dismiss(); }}>Try a VTU example</button>}
+        <button type="button" onClick={() => { dismiss(); onOpenImport(); }}>Import a backup</button>
+      </div>}
+    </form>
+    {custom && <CustomScaleModal onClose={() => setCustom(false)}/>}
+  </dialog>;
+}

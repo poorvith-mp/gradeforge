@@ -194,14 +194,14 @@ export function validateScaleEntries(
 }
 
 export const displayGrade = (value: number | null | undefined): string =>
-  value === null || value === undefined || !Number.isFinite(value) ? '—' : value.toFixed(2);
+  value === null || value === undefined || !Number.isFinite(value) ? 'N/A' : value.toFixed(2);
 
 export function convertToPercentage(
   cgpa: number | null,
   scaleOrId: string | GradingScale,
   maxScale: number = 10
 ): string {
-  if (cgpa === null || !Number.isFinite(cgpa)) return '—';
+  if (cgpa === null || !Number.isFinite(cgpa)) return 'N/A';
 
   const scaleId = typeof scaleOrId === 'string' ? scaleOrId : scaleOrId?.id || '';
   const effectiveMax =
@@ -248,7 +248,7 @@ export function convertToPercentage(
 }
 
 export function formatWorkedSGPA(subjects: Subject[], scale: GradingScale): string {
-  if (!Array.isArray(subjects) || !scale?.grades) return '—';
+  if (!Array.isArray(subjects) || !scale?.grades) return 'N/A';
   const pointMap = new Map<string, number>(
     scale.grades.map((g) => [g.label.trim().toUpperCase(), Number(g.point)])
   );
@@ -267,7 +267,7 @@ export function formatWorkedSGPA(subjects: Subject[], scale: GradingScale): stri
     }
   }
 
-  if (terms.length === 0 || totalCredits === 0) return '—';
+  if (terms.length === 0 || totalCredits === 0) return 'N/A';
   const sgpa = weightedPoints / totalCredits;
   return `(${terms.join(' + ')}) ÷ ${totalCredits} = ${sgpa.toFixed(2)}`;
 }

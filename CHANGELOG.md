@@ -2,6 +2,20 @@
 
 All notable changes to GradeForge are documented in this file.
 
+## [2.2.0] - 2026-12-12
+
+- Merged the guide into Docs, refreshed the app icons and improved mobile layouts in both themes.
+- Added on-device PDF downloads, per-semester results and in-app confirmation dialogs.
+
+- Added Presidency University semester templates for the 2026 intake in CSE, Blockchain and Mechanical Engineering. Setup starts with the grading scale.
+- Refreshed About, dark theme and footer with a Taste Skill credit.
+
+- Added Presidency University Bengaluru and MIT grading scales. Their percentage displays are proportional estimates.
+- Added an interactive semester example, a worked guide and a two-step first visit.
+- Updated mobile layouts, local fonts and results. New subject rows start without an assumed grade.
+
+Known limitation: open a shared plan in a fresh tab or reload after pasting it into an open calculator. Changing only the URL fragment does not reload the plan.
+
 ## [2.1.0] - 2026-10-25
 
 ### Added

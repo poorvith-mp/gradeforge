@@ -1,12 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { calculateSGPA } from '../src/utils/calculations.ts';
 import { PRESET_GRADING_SCALES } from '../src/constants/presets.ts';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 test('preset IDs are unique', () => {
   const ids = new Set();
@@ -32,15 +27,14 @@ test('preset provenance fields match expected shape when present', () => {
   }
 });
 
-test('presidency-univ preset matches ideas specification or is cleanly omitted', () => {
-  const presidencyPath = path.resolve(__dirname, '../../../personal-brand/ideas/gradeforge/presets/presidency.md');
-  const presidencyExists = fs.existsSync(presidencyPath);
-  const presidencyPreset = PRESET_GRADING_SCALES.find((s) => s.id === 'presidency-univ');
+test('Presidency table 8.10 includes zero-point attempts and excludes non-credit labels', () => {
+  const scale = PRESET_GRADING_SCALES.find(s => s.id === 'presidency-univ');
+  assert.deepEqual(scale.grades.map(g => g.point), [10, 9, 8, 7, 6, 5, 4, 0, 0]);
+  assert.equal(calculateSGPA([{gradeLabel: 'O', credits: 3}, {gradeLabel: 'NP', credits: 1}, {gradeLabel: 'S', credits: 2}], scale).sgpa, 7.5);
+});
 
-  if (presidencyExists) {
-    assert.ok(presidencyPreset, 'presidency-univ preset must be present when presidency.md is supplied');
-  } else {
-    // Per spec: if not supplied, Antigravity does not guess, leave the preset out
-    assert.equal(presidencyPreset, undefined, 'presidency-univ preset must not be guessed when presidency.md is absent');
-  }
+test('MIT uses credit units and counts both zero grades', () => {
+  const scale = PRESET_GRADING_SCALES.find(s => s.id === 'mit-5');
+  assert.deepEqual(scale.grades.map(g => g.point), [5, 4, 3, 2, 0, 0]);
+  assert.equal(calculateSGPA([{gradeLabel: 'A', credits: 12}, {gradeLabel: 'B', credits: 6}, {gradeLabel: 'O', credits: 6}], scale).sgpa, 3.5);
 });

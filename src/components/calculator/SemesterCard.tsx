@@ -33,12 +33,12 @@ export const SemesterCard: React.FC<SemesterCardProps> = ({
   );
 
   return (
-    <div className="border border-gpline bg-paper mb-5 shadow-sm transition-colors">
+    <div id={semester.id} className="semester border border-gpline bg-paper mb-5 shadow-sm transition-colors">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-gpwash/30 border-b border-gpline">
         <div className="flex items-center gap-3">
           <input
-            type="text"
+            type="text" aria-label="Semester name"
             value={semester.name || `Semester ${index + 1}`}
             onChange={(e) => onUpdateName(e.target.value)}
             className="font-serif font-bold text-lg text-ink bg-transparent border-b border-transparent hover:border-gpline focus:border-gpblue focus:outline-none px-1 py-0.5"

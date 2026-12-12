@@ -1,5 +1,5 @@
 // GradeForge Service Worker
-const CACHE_NAME = 'gradeforge-v2.1.0-BUILD_HASH';
+const CACHE_NAME = 'gradeforge-v2.2.0-BUILD_HASH';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
@@ -13,6 +13,7 @@ const PRECACHE_ASSETS = [
   '/apple-touch-icon.png',
   '/logo-mark.svg',
   '/og.png',
+  '/poorvith.webp',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   /* INJECT_PRECACHE_ASSETS */

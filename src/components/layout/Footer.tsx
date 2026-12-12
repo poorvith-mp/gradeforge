@@ -1,51 +1,33 @@
-import React from 'react';
-import { siteText } from '../../utils/siteContent';
 import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { siteText } from '../../utils/siteContent';
 
-export const Footer: React.FC = () => {
-  const location = useLocation();
-  if (location.pathname === '/print') return null;
-
-  return (
-    <footer className="print:hidden w-[min(1100px,90vw)] mx-auto border-t border-gpline py-9 mt-16 text-gpmuted text-sm">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-        <div className="space-y-2">
-          <p className="m-0 text-ink/90 font-medium">
-            <span data-cms="footer.tagline">{siteText('footer.tagline', 'GradeForge — An academic notebook for SGPA & CGPA calculations.')}</span>
-          </p>
-          <p className="m-0 text-xs">
-            Built by{' '}
-            <a
-              href="https://poorvithmp.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gpblue underline hover:opacity-80"
-            >
-              Poorvith M P
-            </a>
-            . Grades and custom scales stay securely inside this browser.
-          </p>
-          <p className="m-0 text-xs text-gpmuted/80">
-            <span data-cms="footer.privacy">{siteText('footer.privacy', 'Your grades and calculator entries never leave your browser. We only count anonymous page visits.')}</span>
-          </p>
+export function Footer() {
+  if (useLocation().pathname === '/print') return null;
+  return <footer className="site-end print:hidden">
+    <div className="end-inner">
+      <div className="end-grid">
+        <div>
+          <h2>Try GradeForge</h2>
+          <p data-cms="footer.tagline">{siteText('footer.tagline', 'Check your GPA with the grades you have.')}</p>
+          <Link className="end-action" to="/calculator">Open calculator <ArrowRight size={17}/></Link>
         </div>
-
-        <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs md:justify-end">
-          <Link to="/" className="hover:text-gpblue transition-colors">Home</Link>
-          <Link to="/calculator" className="hover:text-gpblue transition-colors">Calculator</Link>
-          <Link to="/about" className="hover:text-gpblue transition-colors">About</Link>
-          <Link to="/docs" className="hover:text-gpblue transition-colors">Formulas & FAQ</Link>
-          <Link to="/contact" className="hover:text-gpblue transition-colors">Support</Link>
-          <a
-            href="https://github.com/poorvith-mp/gradeforge"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-gpblue transition-colors"
-          >
-            GitHub
-          </a>
-        </div>
+        <nav aria-label="Resources"><h3>Resources</h3>
+          <Link to="/docs">Documentation</Link><Link to="/docs#questions">Common questions</Link>
+          <Link to="/docs#grading-scales">Grading scales</Link><Link to="/contact">Support</Link>
+        </nav>
+        <nav aria-label="Project"><h3>Project</h3>
+          <Link to="/about">About</Link><a href="https://github.com/poorvith-mp/gradeforge">GitHub</a>
+          <a href="https://poorvithmp.com">Portfolio</a><a href="https://poorvithmp.com/blog">Writing</a>
+        </nav>
       </div>
-    </footer>
-  );
-};
+      <div className="end-credit">
+        <div>Made by <a href="https://poorvithmp.com/about">Poorvith M P</a>
+          <p data-cms="footer.privacy">{siteText('footer.privacy', 'Your grades and calculator entries never leave your browser. We only count anonymous page visits.')}</p>
+        </div>
+        <div>© {new Date().getFullYear()} GradeForge<p>Design inspiration from <a href="https://www.tasteskill.dev/" target="_blank" rel="noreferrer">Taste Skill ↗</a></p></div>
+      </div>
+    </div>
+    <div className="end-type" aria-hidden="true">GradeForge</div>
+  </footer>;
+}

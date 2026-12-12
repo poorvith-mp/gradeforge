@@ -3,7 +3,7 @@
 **Grading scale (scale).** A set of letter grades with points, a maximum, and a percentage formula. Built-in ones are presets; users can make custom ones.
 - Lives in: `GradingScale` in `src/types/grade.ts`; `src/constants/presets.ts`; `ScaleSelector.tsx`, `CustomScaleModal.tsx`.
 
-**Preset.** A built-in scale with provenance (`verifiedAgainst`, `verifiedOn`). There are 16 (India, US, Canada, UK, Europe/ECTS, Germany, France, Australia, Singapore).
+**Preset.** A built-in scale with provenance (`verifiedAgainst`, `verifiedOn`). There are 18 (India, US, Canada, UK, Europe/ECTS, Germany, France, Australia, Singapore).
 - Not: a custom scale (`isCustom: true`).
 
 **Grade / grade point.** A letter label and its point value on a scale.
@@ -35,7 +35,7 @@
 **State.** Everything the user has entered (`GradeState`), saved in `localStorage` under `gradepath_state_v2`.
 - Lives in: `src/context/GradeContext.tsx`, `src/utils/storage.ts`.
 
-**Onboarding.** The first-visit quickstart (name, default scale, sample data).
+**Onboarding.** The first-visit quickstart (grading scale, semester template or first subject, optional name or sample data).
 - Lives in: `QuickstartModal.tsx`; flag `gradepath_onboarded`.
 
 **Site kit.** The shared Worker code from the admin repo that runs in front of the pages: site mode, country blocks, messages, published text, security headers.

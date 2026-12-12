@@ -35,3 +35,8 @@ Adding an outside origin: add it to `csp` in `worker/index.js`, to the table abo
 
 ## Reporting a problem
 See `SECURITY.md`: report privately through [poorvithmp.com](https://poorvithmp.com) or GitHub's private vulnerability reporting, not a public issue.
+
+### Preset sources
+presidencyuniversity.in and registrar.mit.edu are outbound links to grading rules. Neither site supplies scripts, fonts or API data. GradeForge bundles DM Sans and Fraunces locally.
+
+www.tasteskill.dev is a footer attribution link only. The About portrait is served locally.

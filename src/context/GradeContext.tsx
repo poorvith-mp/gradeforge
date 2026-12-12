@@ -114,9 +114,7 @@ export const GradeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         id: `sem-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         name: name || `Semester ${nextNum}`,
         subjects: [
-          { id: `sub-${Date.now()}-1`, name: 'Subject 1', credits: 4, gradeLabel: activeScale.grades[0]?.label || 'S' },
-          { id: `sub-${Date.now()}-2`, name: 'Subject 2', credits: 4, gradeLabel: activeScale.grades[1]?.label || 'A' },
-          { id: `sub-${Date.now()}-3`, name: 'Subject 3', credits: 3, gradeLabel: activeScale.grades[0]?.label || 'S' },
+          { id: `sub-${Date.now()}-1`, name: '', credits: '', gradeLabel: '' },
         ],
       };
       return {
@@ -168,7 +166,7 @@ export const GradeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           id: `sub-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           name: name || `Subject ${s.subjects.length + 1}`,
           credits: credits,
-          gradeLabel: gradeLabel || activeScale.grades[0]?.label || 'S',
+          gradeLabel: gradeLabel || '',
         };
         return {
           ...s,

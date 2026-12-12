@@ -1,3 +1,4 @@
+import { ask } from '../utils/ask';
 import React, { useState, useEffect } from 'react';
 import { siteText } from '../utils/siteContent';
 import { useGrade } from '../context/GradeContext';
@@ -15,7 +16,7 @@ import { Sparkles, Eye, AlertCircle, GraduationCap } from 'lucide-react';
 
 export const CalculatorPage: React.FC = () => {
   const {
-    state,
+    state, overall, activeScale,
     isReadOnly,
     loadSampleData,
     setPreviewState,
@@ -49,8 +50,8 @@ export const CalculatorPage: React.FC = () => {
     }
   }, []);
 
-  const handleCopyPlan = () => {
-    if (window.confirm('Copy this shared plan into your calculator? This will replace your current local entries.')) {
+  const handleCopyPlan = async () => {
+    if (await ask('Copy this plan?', 'This replaces your saved grades and semesters on this device.', 'Replace plan')) {
       commitPreviewState();
       window.history.replaceState(null, '', window.location.pathname);
     }
@@ -82,13 +83,13 @@ export const CalculatorPage: React.FC = () => {
   return (
     <>
       <MetaTags
-        title="Calculator — GradeForge SGPA and CGPA Calculator"
+        title="Calculator | GradeForge SGPA and CGPA Calculator"
         description="Enter subjects, credits, and grades to calculate semester SGPA and cumulative CGPA. Features target planning and multi-university presets."
         canonicalPath="/calculator"
         schema={schema}
       />
 
-      <main className="w-[min(1100px,90vw)] mx-auto py-8 sm:py-12">
+      <main className="workspace w-[min(1100px,90vw)] mx-auto py-8 sm:py-12">
         {/* Shared Plan Read-Only Banner */}
         {isReadOnly && (
           <aside aria-label="Shared plan read-only notice" className="mb-6 p-4 bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm font-mono flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
@@ -140,14 +141,14 @@ export const CalculatorPage: React.FC = () => {
                 Calculator
               </p>
               <h1 className="text-3xl sm:text-5xl font-serif font-bold text-ink tracking-tight m-0">
-                {state.profile?.name ? `${state.profile.name}'s academic notebook` : 'Your academic notebook'}
+                {state.profile?.name ? `${state.profile.name}'s grades` : 'Your GPA calculator'}
               </h1>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
               <button
                 type="button"
-                onClick={() => setIsOnboardingOpen(true)}
+                disabled={isReadOnly} onClick={() => setIsOnboardingOpen(true)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold border border-gpline bg-paper hover:bg-gpwash text-ink cursor-pointer"
               >
                 <GraduationCap className="w-3.5 h-3.5 text-gpblue" /> Setup Guide
@@ -165,21 +166,25 @@ export const CalculatorPage: React.FC = () => {
             </div>
           </div>
           <p className="text-gpmuted text-sm sm:text-base mt-2 max-w-2xl">
-            <span data-cms="calculator.intro">{siteText('calculator.intro', 'Verify the selected scale against your institution’s current official grading scheme. Results update live with each keystroke.')}</span>
+            <span data-cms="calculator.intro">{siteText('calculator.intro', 'Choose your scale and enter your credits and grades. Your results update as you type.')}</span>
           </p>
         </section>
 
-        {/* Scale Selector */}
+        {overall.cgpa !== null && <a className="compact-score" href="#results-title">
+          <span>Overall CGPA</span><strong>{overall.cgpa.toFixed(2)} / {activeScale.maxScale}</strong><span>See results ↓</span>
+        </a>}
+        <div className="workspace-grid"><div>
         <ScaleSelector />
 
         {/* Semesters & Subjects */}
-        <SemesterList />
+        <SemesterList onSetup={() => setIsOnboardingOpen(true)} />
 
         {/* Progression & Visual Trend */}
         <ProgressionChart />
 
-        {/* Live Results Card & Actions */}
+        </div>
         <ResultsSummary />
+        </div>
 
         {/* Onboarding and Import Modals */}
         <QuickstartModal

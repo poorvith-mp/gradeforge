@@ -26,14 +26,14 @@ export const FormulaPanel: React.FC = () => {
 
   // Find latest semester with at least one valid grade
   const activeSemester = state.semesters.length > 0 ? state.semesters[state.semesters.length - 1] : null;
-  const workedLine = activeSemester ? formatWorkedSGPA(activeSemester.subjects, activeScale) : '—';
+  const workedLine = activeSemester ? formatWorkedSGPA(activeSemester.subjects, activeScale) : 'N/A';
 
   const sgpaFormula = activeScale.formula?.sgpa || 'SGPA = Σ(credit × grade point) ÷ Σ(credit)';
   const cgpaFormula = activeScale.formula?.cgpa || 'CGPA = Σ(semester SGPA × semester credits) ÷ Σ(total credits)';
   const percentageFormula = getPercentageFormula(activeScale);
 
   const handleCopy = () => {
-    if (workedLine === '—') return;
+    if (workedLine === 'N/A') return;
     navigator.clipboard.writeText(workedLine).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -49,7 +49,7 @@ export const FormulaPanel: React.FC = () => {
       >
         <span className="flex items-center gap-2">
           <Calculator className="w-4 h-4 text-gpblue" />
-          Formula Transparency & Worked Numbers ({activeScale.name})
+          How this was calculated
         </span>
         <span className="text-gpmuted text-xs flex items-center gap-1 font-mono">
           {isOpen ? 'Hide' : 'Show'}
@@ -59,7 +59,7 @@ export const FormulaPanel: React.FC = () => {
 
       {isOpen && (
         <div className="mt-4 pt-3 border-t border-gpline/60 space-y-3.5 text-xs font-mono">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid gap-3">
             <div className="p-2.5 bg-paper border border-gpline">
               <span className="text-[10px] uppercase text-gpmuted block font-bold mb-1">SGPA Formula</span>
               <p className="text-ink">{sgpaFormula}</p>
@@ -87,10 +87,10 @@ export const FormulaPanel: React.FC = () => {
                 Worked Calculation ({activeSemester?.name || 'Active Semester'})
               </span>
               <p className="text-ink text-sm font-bold tracking-tight">
-                {workedLine !== '—' ? workedLine : 'Add credits and grades to view step-by-step numbers'}
+                {workedLine !== 'N/A' ? workedLine : 'Add credits and grades to view step-by-step numbers'}
               </p>
             </div>
-            {workedLine !== '—' && (
+            {workedLine !== 'N/A' && (
               <button
                 type="button"
                 onClick={handleCopy}

@@ -1,10 +1,11 @@
+import { ask } from '../../utils/ask';
 import React, { useState } from 'react';
 import { useGrade } from '../../context/GradeContext';
 import { displayGrade, convertToPercentage, getPercentageFormula } from '../../utils/calculations';
 import { Target, Download, Printer, Trash2, CheckCircle2, Share2, ArrowLeftRight } from 'lucide-react';
 import { TargetPlannerModal } from './TargetPlannerModal';
 import { ExportImportModal } from './ExportImportModal';
-import { ReportCardModal } from './ReportCardModal';
+import { DownloadReport } from '../DownloadReport';
 import { ShareModal } from './ShareModal';
 import { ConvertModal } from './ConvertModal';
 import { DiscoverySurvey } from './DiscoverySurvey';
@@ -12,18 +13,20 @@ import { DiscoverySurvey } from './DiscoverySurvey';
 import { FormulaPanel } from './FormulaPanel';
 
 export const ResultsSummary: React.FC = () => {
-  const { overall, activeScale, clearAllData } = useGrade();
+  const { state, overall, activeScale, clearAllData, isReadOnly } = useGrade();
   const [isPlannerOpen, setIsPlannerOpen] = useState(false);
   const [isExportOpen, setIsExportOpen] = useState(false);
-  const [isReportCardOpen, setIsReportCardOpen] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [isConverterOpen, setIsConverterOpen] = useState(false);
 
+  const counted = overall.semesterResults.reduce((n, semester) => n + semester.validSubjectCount, 0);
+  const pending = overall.totalSubjects - counted;
+
   return (
-    <section className="border border-gpline bg-paper p-5 sm:p-6 mb-8 transition-colors" aria-labelledby="results-title">
+    <section className="result-panel border border-gpline bg-paper p-5 sm:p-6 mb-8 transition-colors" aria-labelledby="results-title">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gpline mb-5">
         <h2 id="results-title" className="text-xl font-serif font-bold text-ink m-0">
-          Live Results Summary
+          Your results
         </h2>
         <span className="text-xs font-mono text-gpmuted">
           Scale: {activeScale.name}
@@ -46,7 +49,7 @@ export const ResultsSummary: React.FC = () => {
 
         <div className="p-4 bg-gpwash border border-gpline flex flex-col justify-between">
           <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-gpmuted block">
-            Credits Earned
+            Credits counted
           </span>
           <output className="font-serif font-bold text-3xl sm:text-4xl text-ink mt-1">
             {overall.totalCredits}
@@ -58,7 +61,7 @@ export const ResultsSummary: React.FC = () => {
 
         <div className="p-4 bg-gpwash border border-gpline flex flex-col justify-between">
           <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-gpmuted block">
-            Equivalent Percentage
+            {['presidency-univ', 'mit-5'].includes(activeScale.id) ? 'Estimated percentage' : 'Equivalent percentage'}
           </span>
           <output className="font-serif font-bold text-2xl sm:text-3xl text-ink mt-1">
             {convertToPercentage(overall.cgpa, activeScale, activeScale.maxScale)}
@@ -69,11 +72,24 @@ export const ResultsSummary: React.FC = () => {
         </div>
       </div>
 
-      {/* Formula Transparency & Worked Numbers Panel */}
+      <div className="results-detail">
+        <p role="status">{counted === 0 ? 'Add credits and a grade to calculate your GPA.' :
+          pending ? `${counted} of ${overall.totalSubjects} subjects counted. ${pending} incomplete ${pending === 1 ? 'row' : 'rows'} excluded.` :
+          counted === 1 ? 'One subject counted.' : `All ${counted} graded subjects counted.`}</p>
+        {overall.semesterResults.map((term, i) => (
+          <div className="term-result" key={term.semesterId}>
+            <span>{state.semesters[i].name || 'Semester ' + (i+1)}<small>{term.totalCredits} credits counted</small></span>
+            <strong>{term.sgpa === null ? 'Pending' : 'SGPA ' + term.sgpa.toFixed(2)}</strong>
+          </div>
+        ))}
+        <DownloadReport state={state}/>
+      </div>
+
+      {/* Worked calculation */}
       <FormulaPanel />
 
       {/* Action Toolbar */}
-      <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-gpline/60 mb-6">
+      <div className="result-tools flex flex-wrap items-center gap-2.5 pt-2 border-t border-gpline/60 mb-6">
         <button
           type="button"
           onClick={() => setIsPlannerOpen(true)}
@@ -106,20 +122,20 @@ export const ResultsSummary: React.FC = () => {
           <Download className="w-3.5 h-3.5 text-gpblue" /> Backup / Export
         </button>
 
-        <a
+        {!isReadOnly && <a
           href="/print"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-gpline bg-paper hover:bg-gpwash text-ink text-xs font-bold transition-colors cursor-pointer"
         >
           <Printer className="w-3.5 h-3.5 text-gpblue" /> Printable Summary
-        </a>
+        </a>}
 
-        {overall.totalSemesters > 0 && (
+        {!isReadOnly && overall.totalSemesters > 0 && (
           <button
             type="button"
-            onClick={() => {
-              if (window.confirm('Are you sure you want to clear all semesters and subjects? This action cannot be undone.')) {
+            onClick={async () => {
+              if (await ask('Reset your calculator?', 'This deletes your profile, custom scales, semesters and grades from this browser. Download a backup first if you need them later.', 'Reset all')) {
                 clearAllData();
               }
             }}
@@ -136,7 +152,7 @@ export const ResultsSummary: React.FC = () => {
       <div className="flex items-center gap-1.5 text-xs font-mono text-gpmuted">
         <CheckCircle2 className="w-3.5 h-3.5 text-gpblue shrink-0" />
         <span id="calculator-status">
-          Live reactive calculation enabled. Entries save automatically to your browser.
+          {isReadOnly ? 'Viewing a shared plan.' : 'Changes save automatically in this browser.'}
         </span>
       </div>
 
@@ -144,7 +160,6 @@ export const ResultsSummary: React.FC = () => {
       {isPlannerOpen && <TargetPlannerModal onClose={() => setIsPlannerOpen(false)} />}
       {isConverterOpen && <ConvertModal onClose={() => setIsConverterOpen(false)} />}
       {isExportOpen && <ExportImportModal onClose={() => setIsExportOpen(false)} />}
-      {isReportCardOpen && <ReportCardModal onClose={() => setIsReportCardOpen(false)} />}
       {isShareOpen && <ShareModal onClose={() => setIsShareOpen(false)} />}
     </section>
   );

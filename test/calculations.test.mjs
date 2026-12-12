@@ -10,7 +10,7 @@ test('percentage conversion distinguishes VTU, MU, German, and standard 10 scale
   assert.equal(convertToPercentage(1.0, 'german-scale'), '100.00% (German Equiv)');
   assert.equal(convertToPercentage(3.8, 'us-4gpa', 4), '95.00%');
   assert.equal(convertToPercentage(8.5, 'generic-10', 10), '85.00%');
-  assert.equal(convertToPercentage(null, 'vtu'), '—');
+  assert.equal(convertToPercentage(null, 'vtu'), 'N/A');
 });
 
 test('percentage conversion respects custom scale formulas and maxScale > 10', () => {

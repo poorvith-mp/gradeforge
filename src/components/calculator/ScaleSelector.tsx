@@ -1,3 +1,4 @@
+import { ask } from '../../utils/ask';
 import React, { useState } from 'react';
 import { useGrade } from '../../context/GradeContext';
 import { PRESET_GRADING_SCALES } from '../../constants/presets';
@@ -30,10 +31,11 @@ export const ScaleSelector: React.FC = () => {
       )
     : state.customScales;
 
-  const presetsToRender = filteredPresets.length > 0 ? filteredPresets : PRESET_GRADING_SCALES;
+  const presetsToRender = filteredPresets;
+  const matches = [...filteredPresets, ...filteredCustoms];
 
   return (
-    <div className="p-5 border border-gpline bg-paper mb-6 transition-colors">
+    <div className="scale-panel p-5 border border-gpline bg-paper mb-6 transition-colors">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-wrap">
           <label htmlFor="scale-select" className="font-bold text-ink whitespace-nowrap text-sm flex items-center gap-1.5">
@@ -53,8 +55,9 @@ export const ScaleSelector: React.FC = () => {
                 setSelectedScaleId(e.target.value);
               }
             }}
-            className="min-w-[260px] sm:min-w-[320px] px-3 py-2 border border-gpline bg-bg text-ink rounded-none focus:outline-none focus-visible:ring-2 focus-visible:ring-gpgold text-sm"
+            className="min-w-0 max-w-full px-3 py-2 border border-gpline bg-bg text-ink rounded-none focus:outline-none focus-visible:ring-2 focus-visible:ring-gpgold text-sm"
           >
+            {!matches.some(item => item.id === activeScale.id) && <option value={activeScale.id}>{activeScale.name} (current)</option>}
             {Array.from(new Set(presetsToRender.map((s) => s.region || 'Standard'))).map((region) => (
               <optgroup key={region} label={`${region} Systems`}>
                 {presetsToRender.filter((s) => (s.region || 'Standard') === region).map((scale) => (
@@ -83,23 +86,8 @@ export const ScaleSelector: React.FC = () => {
             <input
               type="search"
               value={searchQuery}
-              onChange={(e) => {
-                const q = e.target.value;
-                setSearchQuery(q);
-                const norm = q.trim().toLowerCase();
-                if (norm) {
-                  const firstMatch = [...PRESET_GRADING_SCALES, ...state.customScales].find(
-                    (s) =>
-                      s.name.toLowerCase().includes(norm) ||
-                      (s.region || '').toLowerCase().includes(norm) ||
-                      s.id.toLowerCase().includes(norm)
-                  );
-                  if (firstMatch) {
-                    setSelectedScaleId(firstMatch.id);
-                  }
-                }
-              }}
-              placeholder="Filter scales or region..."
+              onChange={e => setSearchQuery(e.target.value)}
+              placeholder="Filter by scale or region"
               aria-label="Filter grading scales by name or region"
               className="pl-8 pr-3 py-2 border border-gpline bg-bg text-ink rounded-none text-xs font-mono focus:outline-none focus-visible:ring-2 focus-visible:ring-gpgold w-full sm:w-48"
             />
@@ -136,8 +124,8 @@ export const ScaleSelector: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => {
-                  if (window.confirm(`Delete custom scale "${activeScale.name}"?`)) {
+                onClick={async () => {
+                  if (await ask('Delete scale?', `Remove "${activeScale.name}" from this browser?`, 'Delete scale')) {
                     deleteCustomScale(activeScale.id);
                   }
                 }}
@@ -153,6 +141,7 @@ export const ScaleSelector: React.FC = () => {
       </div>
 
       <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
+        {normalizedQuery && <span role="status">{matches.length ? matches.length + ' matches in the scale menu' : 'No matching scales'}</span>}
         {activeScale.verifiedAgainst ? (
           <a
             href={activeScale.verifiedAgainst}

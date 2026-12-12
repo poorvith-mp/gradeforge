@@ -72,6 +72,6 @@ test('formatWorkedSGPA produces exact step-by-step numbers', () => {
 
 test('formatWorkedSGPA returns dash on empty or invalid inputs', () => {
   const vtuScale = PRESET_GRADING_SCALES.find((s) => s.id === 'vtu');
-  assert.equal(formatWorkedSGPA([], vtuScale), '—');
-  assert.equal(formatWorkedSGPA([{ id: '1', name: 'Sub', credits: 0, gradeLabel: 'A' }], vtuScale), '—');
+  assert.equal(formatWorkedSGPA([], vtuScale), 'N/A');
+  assert.equal(formatWorkedSGPA([{ id: '1', name: 'Sub', credits: 0, gradeLabel: 'A' }], vtuScale), 'N/A');
 });

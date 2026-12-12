@@ -1,74 +1,43 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { ChartNoAxesColumnIncreasing, GitFork, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
-import { Sun, Moon } from 'lucide-react';
 
-export const Header: React.FC = () => {
+const links = [['Calculate', '/calculator'], ['Docs', '/docs'], ['About', '/about']];
+
+export function Header() {
+  const { pathname, hash } = useLocation();
   const { theme, toggleTheme } = useTheme();
-  const location = useLocation();
-
-  const navLinks = [
-    { name: 'Calculator', path: '/calculator' },
-    { name: 'About', path: '/about' },
-    { name: 'Docs', path: '/docs' },
-    { name: 'Support', path: '/contact' },
-  ];
-
-  if (location.pathname === '/print') return null;
-
-  return (
-    <header className="print:hidden sticky top-0 z-40 flex items-center justify-between gap-5 min-h-[72px] px-[5vw] py-2.5 border-b border-gpline bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] backdrop-blur-md transition-colors duration-200">
-      <Link to="/" className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gpgold">
-        {/* Exact GradeMark signature SVG logo */}
-        <span className="grade-mark relative grid grid-cols-3 items-end w-[39px] h-[32px]" aria-hidden="true">
-          <i className="h-[12px] border-2 border-gpblue block"></i>
-          <i className="h-[19px] border-2 border-gpblue block"></i>
-          <i className="h-[27px] border-2 border-gpblue block"></i>
-          <b className="absolute left-1 top-[21px] w-[29px] h-[2px] bg-gpgold -rotate-[28deg] origin-right block">
-            <span className="absolute -right-[5px] -top-[3px] w-2 h-2 rounded-full bg-gpred block"></span>
-          </b>
-        </span>
-        <strong className="font-serif font-bold text-xl tracking-tight text-ink">GradeForge</strong>
-      </Link>
-
-      <nav aria-label="Primary" className="flex items-center gap-3 sm:gap-6 font-mono font-semibold text-xs sm:text-sm tracking-wide">
-        {navLinks.map((link) => {
-          const isActive = location.pathname === link.path;
-          return (
-            <Link
-              key={link.path}
-              to={link.path}
-              className={`transition-colors py-1 ${
-                isActive
-                  ? 'text-gpblue font-bold border-b-2 border-gpblue'
-                  : 'text-ink/80 hover:text-gpblue'
-              } ${link.name === 'Support' || link.name === 'Docs' ? 'hidden sm:inline-block' : 'inline-block'}`}
-            >
-              {link.name}
-            </Link>
-          );
-        })}
-
-        <button
-          id="theme-toggle"
-          type="button"
-          onClick={toggleTheme}
-          aria-label="Toggle dark mode"
-          className="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] border border-gpline bg-paper text-ink rounded-none hover:border-gpblue focus:outline-none focus-visible:ring-2 focus-visible:ring-gpgold transition-colors cursor-pointer"
-        >
-          {theme === 'dark' ? (
-            <>
-              <Sun className="w-4 h-4 text-gpgold" />
-              <span className="hidden sm:inline text-xs font-mono">Light</span>
-            </>
-          ) : (
-            <>
-              <Moon className="w-4 h-4 text-gpblue" />
-              <span className="hidden sm:inline text-xs font-mono">Dark</span>
-            </>
-          )}
-        </button>
-      </nav>
-    </header>
-  );
-};
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    setOpen(false);
+    if (['#grading-scales','#guide','#formulas','#questions'].includes(hash)) document.getElementById(hash.slice(1))?.scrollIntoView();
+    else if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+    const sync = () => setScrolled(window.scrollY > 400);
+    sync();
+    window.addEventListener('scroll', sync);
+    const outside = (event: PointerEvent) => {
+      if (!(event.target as Element).closest('.topbar')) setOpen(false);
+    };
+    document.addEventListener('pointerdown', outside);
+    return () => {
+      window.removeEventListener('scroll', sync);
+      document.removeEventListener('pointerdown', outside);
+    };
+  }, [pathname, hash]);
+  if (pathname === '/print') return null;
+  return <header className={'topbar print:hidden ' + (pathname === '/' && !scrolled ? 'over-hero' : '')}
+    onKeyDown={e => { if (e.key === 'Escape') setOpen(false); }}>
+    <Link className="wordmark" to="/"><ChartNoAxesColumnIncreasing size={22} strokeWidth={3}/> GradeForge</Link>
+    <nav id="navigation" aria-label="Primary" data-open={open}>
+      {links.map(([label, url]) => <Link key={url} to={url} onClick={() => setOpen(false)}
+        aria-current={url === pathname ? 'page' : undefined}>{label}</Link>)}
+    </nav>
+    <div className="nav-tools">
+      <button onClick={toggleTheme} aria-label="Toggle dark mode" id="theme-toggle">{theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}</button>
+      <a href="https://github.com/poorvith-mp/gradeforge" aria-label="GradeForge on GitHub"><GitFork size={17}/><span>GitHub</span></a>
+      <button className="menu-trigger" aria-label="Menu" aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
+    </div>
+  </header>;
+}

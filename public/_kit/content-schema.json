@@ -9,7 +9,7 @@
           "key": "page:/:title",
           "label": "Home page title",
           "type": "text",
-          "default": "GradeForge — SGPA and CGPA Calculator",
+          "default": "GradeForge | SGPA and CGPA Calculator",
           "max": 70
         },
         {
@@ -23,7 +23,7 @@
           "key": "page:/calculator:title",
           "label": "Calculator page title",
           "type": "text",
-          "default": "Calculator — GradeForge SGPA and CGPA Calculator",
+          "default": "Calculator | GradeForge SGPA and CGPA Calculator",
           "max": 70
         },
         {
@@ -37,7 +37,7 @@
           "key": "page:/about:title",
           "label": "About page title",
           "type": "text",
-          "default": "About — GradeForge",
+          "default": "About | GradeForge",
           "max": 70
         },
         {
@@ -51,21 +51,21 @@
           "key": "page:/docs:title",
           "label": "Docs page title",
           "type": "text",
-          "default": "Formulas & Documentation — GradeForge",
+          "default": "Formulas & Documentation | GradeForge",
           "max": 70
         },
         {
           "key": "page:/docs:description",
           "label": "Docs page description",
           "type": "long",
-          "default": "Detailed SGPA & CGPA mathematical formulas, 16 regional grading scales, percentage conversion rules (VTU, Mumbai, UGC, 9.5x, German, US 4.0), and FAQ.",
+          "default": "Detailed SGPA & CGPA mathematical formulas, 18 regional grading scales, percentage conversion rules (VTU, Mumbai, UGC, 9.5x, German, US 4.0), and FAQ.",
           "max": 200
         },
         {
           "key": "page:/contact:title",
           "label": "Support page title",
           "type": "text",
-          "default": "Support & Feedback — GradeForge",
+          "default": "Support & Feedback | GradeForge",
           "max": 70
         },
         {
@@ -85,168 +85,168 @@
           "key": "home.hero.eyebrow",
           "label": "Hero small heading",
           "type": "text",
-          "default": "An academic notebook for grade points",
+          "default": "18 grading scales",
           "max": 80
         },
         {
           "key": "home.hero.title",
           "label": "Hero heading",
           "type": "text",
-          "default": "Calculate SGPA and CGPA without a spreadsheet.",
+          "default": "Your semester grades, in one place",
           "max": 100
         },
         {
           "key": "home.hero.subtitle",
           "label": "Hero subheading",
           "type": "long",
-          "default": "Choose a grading scale, add your semesters and subjects, and see credit-weighted results as you work. All data stays private and stored locally in your browser.",
+          "default": "Calculate SGPA and CGPA, check how each subject affects your average and plan your next semester. Your grades stay in this browser.",
           "max": 350
         },
         {
           "key": "home.hero.cta",
           "label": "Hero button",
           "type": "text",
-          "default": "Open the calculator",
+          "default": "Open calculator",
           "max": 60
         },
         {
           "key": "home.hero.secondaryCta",
           "label": "Hero second button",
           "type": "text",
-          "default": "Read the formula",
+          "default": "Read the docs",
           "max": 60
         },
         {
           "key": "home.steps.1.title",
           "label": "How it works step 1 heading",
           "type": "text",
-          "default": "Use your scale",
+          "default": "Choose a scale",
           "max": 60
         },
         {
           "key": "home.steps.1.body",
           "label": "How it works step 1 text",
           "type": "long",
-          "default": "Start with presets for VTU CBCS, Anna University, KTU, Mumbai University, US 4.0 GPA, or customize your own grade labels and point values.",
+          "default": "Match the grade letters and points to your university handbook. You can also build your own scale.",
           "max": 300
         },
         {
           "key": "home.steps.2.title",
           "label": "How it works step 2 heading",
           "type": "text",
-          "default": "Enter credits & grades",
+          "default": "Add your subjects",
           "max": 60
         },
         {
           "key": "home.steps.2.body",
           "label": "How it works step 2 text",
           "type": "long",
-          "default": "Only complete rows with positive credits and recognized grades contribute to the weighted formula. Incomplete entries never skew results.",
+          "default": "Enter the credits and grade for each subject. A four-credit course counts twice as much as a two-credit one.",
           "max": 300
         },
         {
           "key": "home.steps.3.title",
           "label": "How it works step 3 heading",
           "type": "text",
-          "default": "Inspect & plan ahead",
+          "default": "Check your results",
           "max": 60
         },
         {
           "key": "home.steps.3.body",
           "label": "How it works step 3 text",
           "type": "long",
-          "default": "Check live SGPA/CGPA updates, test future targets with the What-If planner, export to CSV/JSON, or print a clean academic report card.",
+          "default": "See your semester GPA and cumulative GPA together. Change a grade to test a different outcome.",
           "max": 300
         },
         {
           "key": "home.features.eyebrow",
           "label": "Features section small heading",
           "type": "text",
-          "default": "Engineered for Students",
+          "default": "Inside the calculator",
           "max": 60
         },
         {
           "key": "home.features.title",
           "label": "Features section heading",
           "type": "text",
-          "default": "Everything you need for academic tracking",
+          "default": "What you can do with GradeForge",
           "max": 90
         },
         {
           "key": "home.features.1.title",
           "label": "Feature 1 heading",
           "type": "text",
-          "default": "Target CGPA / What-If Planner",
+          "default": "Plan for a target GPA",
           "max": 60
         },
         {
           "key": "home.features.1.body",
           "label": "Feature 1 text",
           "type": "long",
-          "default": "Want to reach an 8.5 or 9.0 CGPA before graduation? GradeForge calculates the exact SGPA you need across remaining semesters.",
+          "default": "Enter the CGPA you want and your remaining credits. See the average you need to reach it.",
           "max": 300
         },
         {
           "key": "home.features.2.title",
           "label": "Feature 2 heading",
           "type": "text",
-          "default": "100% Privacy & Browser Local",
+          "default": "Pick up where you left off",
           "max": 60
         },
         {
           "key": "home.features.2.body",
           "label": "Feature 2 text",
           "type": "long",
-          "default": "Zero signups, zero database tracking. All course entries and grades are saved directly into your device's browser localStorage.",
+          "default": "Your browser saves your semesters on this device. Download a backup before switching browsers or clearing site data.",
           "max": 300
         },
         {
           "key": "home.features.3.title",
           "label": "Feature 3 heading",
           "type": "text",
-          "default": "Multi-University Presets",
+          "default": "Use your grading system",
           "max": 60
         },
         {
           "key": "home.features.3.body",
           "label": "Feature 3 text",
           "type": "long",
-          "default": "Built-in grading scales for VTU (CBCS), Anna University, KTU, Mumbai University, JNTU, standard 10-point, and US 4.0 GPA scales.",
+          "default": "Choose from 18 scales, including Presidency University and MIT. Check the point values or make a custom scale.",
           "max": 300
         },
         {
           "key": "home.features.4.title",
           "label": "Feature 4 heading",
           "type": "text",
-          "default": "Printable Report & Data Export",
+          "default": "Keep a copy",
           "max": 70
         },
         {
           "key": "home.features.4.body",
           "label": "Feature 4 text",
           "type": "long",
-          "default": "Generate clean printable performance records for scholarship applications or export your data to CSV spreadsheets and JSON backups.",
+          "default": "Print an unofficial report, export a spreadsheet or save a JSON backup to open on another device.",
           "max": 300
         },
         {
           "key": "home.final.title",
           "label": "Closing call to action heading",
           "type": "text",
-          "default": "Ready to calculate your GPA?",
+          "default": "How did your semester go?",
           "max": 60
         },
         {
           "key": "home.final.body",
           "label": "Closing call to action text",
           "type": "text",
-          "default": "Get instant calculations with zero setup. Switch grading scales anytime.",
+          "default": "Enter your credits and grades to see your semester GPA, then download a PDF of your results.",
           "max": 150
         },
         {
           "key": "home.final.cta",
           "label": "Closing call to action button",
           "type": "text",
-          "default": "Start Calculating Now",
+          "default": "Calculate my GPA",
           "max": 60
         }
       ]
@@ -259,7 +259,7 @@
           "key": "calculator.intro",
           "label": "Intro",
           "type": "long",
-          "default": "Verify the selected scale against your institution’s current official grading scheme. Results update live with each keystroke.",
+          "default": "Choose your scale and enter your credits and grades. Your results update as you type.",
           "max": 300
         }
       ]
@@ -279,84 +279,84 @@
           "key": "about.title",
           "label": "Heading",
           "type": "text",
-          "default": "An academic notebook for grade points.",
+          "default": "Where did my GPA come from?",
           "max": 80
         },
         {
           "key": "about.intro",
           "label": "Intro",
           "type": "long",
-          "default": "I built GradeForge for students who want a calculation they can repeat, inspect, and trust without having to configure a new spreadsheet every semester or hand their academic records to proprietary portals.",
+          "default": "A four-credit course can move your average twice as much as a two-credit lab. I built GradeForge so you can see that calculation, check it against your grade sheet and plan your next semester.",
           "max": 450
         },
         {
           "key": "about.principles.1.title",
           "label": "Principle 1 heading",
           "type": "text",
-          "default": "Privacy-First by Design",
+          "default": "Keep your grades private",
           "max": 60
         },
         {
           "key": "about.principles.1.body",
           "label": "Principle 1 text",
           "type": "long",
-          "default": "GradeForge does not require an account or login. Your course names, credits, grades, and custom grading schemes are stored in your device's browser local storage.",
+          "default": "You can start without an account. Your grades stay in this browser unless you choose to export or share them.",
           "max": 350
         },
         {
           "key": "about.principles.2.title",
           "label": "Principle 2 heading",
           "type": "text",
-          "default": "Repeatable & Inspectable",
+          "default": "Check the arithmetic",
           "max": 60
         },
         {
           "key": "about.principles.2.body",
           "label": "Principle 2 text",
           "type": "long",
-          "default": "Formulas strictly adhere to credit-weighted summation standards used by UGC, AICTE, VTU, Anna University, and global universities.",
+          "default": "Open the calculation below your result to see which subjects counted and how their credits affected your average.",
           "max": 300
         },
         {
           "key": "about.principles.3.title",
           "label": "Principle 3 heading",
           "type": "text",
-          "default": "Fully Customizable Schemes",
+          "default": "Use your own scale",
           "max": 60
         },
         {
           "key": "about.principles.3.body",
           "label": "Principle 3 text",
           "type": "long",
-          "default": "Institutions change their grade point scales over time. If your university uses custom grade boundaries (e.g., S=10 or O=10 or 4.0 GPA), you can configure and save your custom scale.",
+          "default": "Pick a university preset or enter the grade letters and points from your handbook.",
           "max": 400
         },
         {
           "key": "about.principles.4.title",
           "label": "Principle 4 heading",
           "type": "text",
-          "default": "Zero Ads, Zero Bloat",
+          "default": "Take your work with you",
           "max": 60
         },
         {
           "key": "about.principles.4.body",
           "label": "Principle 4 text",
           "type": "long",
-          "default": "Built as a focused tool with an academic editorial design. No pop-up advertisements, trackers, or paywalls.",
+          "default": "Download a backup before changing devices or print an unofficial summary for your records.",
           "max": 300
         },
         {
           "key": "about.author.title",
           "label": "Author heading",
           "type": "text",
-          "default": "About the Author",
+          "default": "Hi, I’m Poorvith M P.",
           "max": 60
         },
         {
           "key": "about.author.body",
           "label": "Author text",
           "type": "long",
-          "default": "GradeForge was conceptualized and developed by Poorvith M P. It is open source and freely accessible to students and educators worldwide.",
+          "default": "I’m a B.Tech computer science student and a Product and Technology Intern at Canvas. I build tools for problems I run into, contribute to open source and write about what broke along the way.",
           "max": 400
         }
       ]
@@ -369,21 +369,21 @@
           "key": "docs.eyebrow",
           "label": "Small heading",
           "type": "text",
-          "default": "Documentation & Formulas",
+          "default": "Documentation",
           "max": 60
         },
         {
           "key": "docs.title",
           "label": "Heading",
           "type": "text",
-          "default": "Formulas, schemes & calculation rules.",
+          "default": "GradeForge guide and formulas",
           "max": 80
         },
         {
           "key": "docs.intro",
           "label": "Intro",
           "type": "long",
-          "default": "GradeForge follows standard Credit-Based Choice System (CBCS) and international GPA formulas across 16 regional presets and customizable scales. Here is how your SGPA, CGPA, percentage equivalents, and cross-system conversions are computed.",
+          "default": "Follow a worked example, check how your GPA is calculated and find your university’s grading scale.",
           "max": 500
         },
         {
@@ -397,7 +397,7 @@
           "key": "docs.faq",
           "label": "FAQ",
           "type": "list",
-          "default": "[{\"question\": \"Are my grades and onboarding preferences saved if I close the tab?\", \"answer\": \"Yes! GradeForge requires zero login and automatically syncs your profile name, selected grading scale, custom scales, and semester subjects into your browser's localStorage. You can re-open the setup wizard anytime using the \\\"Setup Guide\\\" button.\"}, {\"question\": \"Can I export my grades to Excel or backup to another PC?\", \"answer\": \"Yes! In the calculator, click \\\"Backup / Export\\\" to download a JSON file (for complete backup/restore including custom scales) or a CSV spreadsheet (to open in Microsoft Excel, Google Sheets, or Apple Numbers).\"}, {\"question\": \"Can I install GradeForge and use it offline?\", \"answer\": \"Yes! GradeForge is a Progressive Web App (PWA). Click the \\\"Install\\\" icon in your browser address bar on desktop, or \\\"Add to Home Screen\\\" on Android / iOS. It functions 100% offline with zero internet access required.\"}, {\"question\": \"How do shareable plan links work?\", \"answer\": \"Click \\\"Share Calculator\\\" → \\\"Share My Plan\\\" to generate a link containing your semesters and grades encoded in the URL hash (#plan=...). All data stays in the browser URL and is never stored on a server. Anyone opening the link sees a read-only preview that they can choose to copy into their calculator.\"}, {\"question\": \"How do I get an unofficial printable summary or PDF?\", \"answer\": \"Click \\\"Printable Summary\\\" on the calculator page or navigate directly to /print. You can enter your name (stored only locally in your browser) and click \\\"Print / Save as PDF\\\" for a cleanly formatted A4 sheet. Every page includes an official disclaimer watermark.\"}, {\"question\": \"How can I add a regional grading scheme to the official presets?\", \"answer\": \"You can submit an open source Pull Request on GitHub. Follow the guide in CONTRIBUTING.md and provide a link to the official academic regulations document.\"}]",
+          "default": "[{\"question\": \"Are my grades and onboarding preferences saved if I close the tab?\", \"answer\": \"Yes! GradeForge requires zero login and automatically syncs your profile name, selected grading scale, custom scales, and semester subjects into your browser's localStorage. You can re-open the setup wizard anytime using the \\\"Setup Guide\\\" button.\"}, {\"question\": \"Can I export my grades to Excel or backup to another PC?\", \"answer\": \"Yes! In the calculator, click \\\"Backup / Export\\\" to download a JSON file (for complete backup/restore including custom scales) or a CSV spreadsheet (to open in Microsoft Excel, Google Sheets, or Apple Numbers).\"}, {\"question\": \"Can I install GradeForge and use it offline?\", \"answer\": \"Yes! GradeForge is a Progressive Web App (PWA). Click the \\\"Install\\\" icon in your browser address bar on desktop, or \\\"Add to Home Screen\\\" on Android / iOS. It functions 100% offline with zero internet access required.\"}, {\"question\": \"How do shareable plan links work?\", \"answer\": \"Click \\\"Share Calculator\\\" → \\\"Share My Plan\\\" to generate a link containing your semesters and grades encoded in the URL hash (#plan=...). All data stays in the browser URL and is never stored on a server. Anyone opening the link sees a read-only preview that they can choose to copy into their calculator.\"}, {\"question\": \"How do I get an unofficial printable summary or PDF?\", \"answer\": \"In Your results, choose Download PDF to save a report on this device. Use Printable Summary to add your name or print a copy. Each page is marked unofficial.\"}, {\"question\": \"How can I add a regional grading scheme to the official presets?\", \"answer\": \"You can submit an open source Pull Request on GitHub. Follow the guide in CONTRIBUTING.md and provide a link to the official academic regulations document.\"}]",
           "itemFields": [
             {
               "key": "question",
@@ -504,7 +504,7 @@
           "key": "footer.tagline",
           "label": "Tagline",
           "type": "text",
-          "default": "GradeForge — An academic notebook for SGPA & CGPA calculations.",
+          "default": "Check your GPA with the grades you have.",
           "max": 130
         },
         {

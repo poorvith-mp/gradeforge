@@ -31,7 +31,7 @@ export function convertPercentageToScale(pct: number | null, targetScale: Gradin
   classification?: string;
 } {
   if (pct === null || !Number.isFinite(pct)) {
-    return { value: null, display: '—' };
+    return { value: null, display: 'N/A' };
   }
 
   const clampedPct = Math.min(100, Math.max(0, pct));

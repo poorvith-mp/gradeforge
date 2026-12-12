@@ -1,12 +1,12 @@
-import React from 'react';
+import { ask } from '../../utils/ask';
 import { useGrade } from '../../context/GradeContext';
 import { SemesterCard } from './SemesterCard';
 import { Plus, Sparkles, BookOpen } from 'lucide-react';
 
-export const SemesterList: React.FC = () => {
+export function SemesterList({ onSetup }: { onSetup: () => void }) {
   const {
     state,
-    activeScale,
+    activeScale, isReadOnly,
     addSemester,
     removeSemester,
     updateSemesterName,
@@ -38,6 +38,11 @@ export const SemesterList: React.FC = () => {
         </button>
       </div>
 
+      {activeScale.id === 'presidency-univ' && !isReadOnly && (
+        <button type="button" className="add-curriculum" onClick={onSetup}>
+          <BookOpen size={18}/> Load Presidency subjects by semester
+        </button>
+      )}
       {/* Empty State or List */}
       {state.semesters.length === 0 ? (
         <div className="p-8 sm:p-12 text-center border-2 border-dashed border-gpline bg-paper/60 transition-colors">
@@ -73,8 +78,8 @@ export const SemesterList: React.FC = () => {
               activeScale={activeScale}
               onUpdateName={(name) => updateSemesterName(sem.id, name)}
               onDuplicate={() => duplicateSemester(sem.id)}
-              onRemove={() => {
-                if (window.confirm(`Delete ${sem.name || `Semester ${index + 1}`} and all its subjects?`)) {
+              onRemove={async () => {
+                if (await ask('Delete semester?', `This removes ${sem.name || `Semester ${index + 1}`} and all its subjects.`, 'Delete semester')) {
                   removeSemester(sem.id);
                 }
               }}

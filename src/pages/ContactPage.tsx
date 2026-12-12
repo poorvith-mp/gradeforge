@@ -20,7 +20,7 @@ export const ContactPage: React.FC = () => {
   return (
     <>
       <MetaTags
-        title="Support & Feedback — GradeForge"
+        title="Support & Feedback | GradeForge"
         description="Get in touch, suggest university grading schemes, report bugs, or give feedback on GradeForge."
         canonicalPath="/contact"
         schema={schema}

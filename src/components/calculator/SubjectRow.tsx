@@ -25,14 +25,14 @@ export const SubjectRow: React.FC<SubjectRowProps> = ({
   const isComplete = Number.isFinite(currentCredit) && currentCredit > 0 && currentPoint !== undefined;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center py-2.5 px-3 border-b border-gpline/40 last:border-b-0 hover:bg-gpwash/20 transition-colors">
+    <div className="subject-entry grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center py-2.5 px-3 border-b border-gpline/40 last:border-b-0 hover:bg-gpwash/20 transition-colors">
       {/* Subject Name */}
       <div className="sm:col-span-6 flex items-center gap-2">
         <span className="text-[11px] font-mono text-gpmuted w-5 select-none">
           {String(index + 1).padStart(2, '0')}
         </span>
-        <input
-          type="text"
+        <textarea rows={subject.name.length > 28 ? 3 : 1}
+           aria-label={`Subject ${index + 1}`}
           value={subject.name}
           onChange={(e) => onUpdate({ name: e.target.value })}
           placeholder={`Subject ${index + 1}`}
@@ -43,9 +43,9 @@ export const SubjectRow: React.FC<SubjectRowProps> = ({
 
       {/* Credits */}
       <div className="grid grid-cols-2 sm:contents gap-2">
-        <div className="sm:col-span-2">
+        <div className="sm:col-span-2"><span className="sm:hidden">Credits</span>
           <input
-            type="number"
+            type="number" aria-label={`Credits for subject ${index + 1}`}
             step="0.5"
             min="0.5"
             max="30"
@@ -60,12 +60,14 @@ export const SubjectRow: React.FC<SubjectRowProps> = ({
         </div>
 
         {/* Grade Dropdown */}
-        <div className="sm:col-span-3">
-          <select
+        <div className="sm:col-span-3"><span className="sm:hidden">Grade</span>
+          <select aria-label={`Grade for subject ${index + 1}`}
             value={subject.gradeLabel}
             onChange={(e) => onUpdate({ gradeLabel: e.target.value })}
             className="w-full px-2.5 py-1.5 border border-gpline bg-bg text-ink font-mono text-sm font-semibold rounded-none focus:outline-none focus-visible:ring-2 focus-visible:ring-gpgold"
           >
+            <option value="">Select grade</option>
+            {currentPoint === undefined && subject.gradeLabel && <option value={subject.gradeLabel}>Choose again</option>}
             {activeScale.grades.map((grade) => (
               <option key={grade.label} value={grade.label}>
                 {grade.label} ({grade.point} pts)
@@ -91,7 +93,7 @@ export const SubjectRow: React.FC<SubjectRowProps> = ({
       {/* Optional inline badge on small screens */}
       {!isComplete && (
         <div className="sm:hidden col-span-full text-[11px] text-gpgold font-mono">
-          * Incomplete credits or unassigned grade
+          {currentCredit > 0 ? 'Choose a grade to count this subject' : 'Enter credits to count this subject'}
         </div>
       )}
     </div>

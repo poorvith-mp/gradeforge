@@ -97,7 +97,7 @@ export const ReportCardModal: React.FC<ReportCardModalProps> = ({ onClose }) => 
                       {sem.name || `Semester ${sIdx + 1}`}
                     </strong>
                     <span className="font-mono text-xs font-bold text-slate-800">
-                      SGPA: {res?.sgpa ? res.sgpa.toFixed(2) : '—'} ({res?.totalCredits || 0} Credits)
+                      SGPA: {res?.sgpa ? res.sgpa.toFixed(2) : 'N/A'} ({res?.totalCredits || 0} Credits)
                     </span>
                   </div>
 
@@ -118,9 +118,9 @@ export const ReportCardModal: React.FC<ReportCardModalProps> = ({ onClose }) => 
                           <tr key={sub.id}>
                             <td className="py-2 px-3 font-mono text-slate-400">{idx + 1}</td>
                             <td className="py-2 px-3 text-slate-800 font-medium">{sub.name || 'Untitled Course'}</td>
-                            <td className="py-2 px-3 text-center font-mono">{sub.credits || '—'}</td>
-                            <td className="py-2 px-3 text-center font-mono font-bold text-slate-900">{sub.gradeLabel || '—'}</td>
-                            <td className="py-2 px-3 text-center font-mono">{pt !== undefined ? pt : '—'}</td>
+                            <td className="py-2 px-3 text-center font-mono">{sub.credits || 'N/A'}</td>
+                            <td className="py-2 px-3 text-center font-mono font-bold text-slate-900">{sub.gradeLabel || 'N/A'}</td>
+                            <td className="py-2 px-3 text-center font-mono">{pt !== undefined ? pt : 'N/A'}</td>
                           </tr>
                         );
                       })}

@@ -17,7 +17,7 @@ A static React 18 + TypeScript app built by Vite into `dist/` and served by Clou
 The kit serves the 503 and 451 pages, adds the security headers and CSP (`docs/checklists/security.md`), and puts published text into each page: `[data-cms]` and `<title>` in the HTML, plus a `#__site_content` JSON block. React text reads that block through `siteText(key, fallback)` in `src/utils/siteContent.ts`; the fallback is today's text. `public/_kit/content-schema.json` lists what the admin may edit.
 
 ## Pages
-Vite multi-page entries (`index.html`, `calculator.html`, `about.html`, `docs.html`, `contact.html`) with React Router inside: Home, Calculator, Print (`/print`), About, Docs, Contact.
+Vite multi-page entries (`index.html`, `calculator.html`, `about.html`, `docs.html`, `contact.html`) with React Router inside: Home, Calculator, Print (`/print`), About, Docs (including the guide at /docs#guide), Contact. Old /guide links redirect to the same guide. The calculator and print page generate PDF files on the device using the shared print model.
 
 ## State and data flow
 ```

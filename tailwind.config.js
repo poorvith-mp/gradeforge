@@ -23,9 +23,9 @@ export default {
         gpline: 'var(--line)',
       },
       fontFamily: {
-        serif: ['"Source Serif 4"', 'serif'],
-        sans: ['"Atkinson Hyperlegible"', 'sans-serif'],
-        mono: ['"Geist Mono"', 'monospace'],
+        serif: ['"DM Sans"', 'serif'],
+        sans: ['"DM Sans"', 'sans-serif'],
+        mono: ['"Cascadia Mono"', 'monospace'],
       },
       lineHeight: {
         tight: '1.04',
