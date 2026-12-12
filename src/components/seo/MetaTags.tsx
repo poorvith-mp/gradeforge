@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { siteText } from '../../utils/siteContent';
+import { cardImage, seoPage } from '../../seo/pages';
 
 interface MetaTagsProps {
   title: string;
@@ -57,6 +58,22 @@ export const MetaTags: React.FC<MetaTagsProps> = ({
     updateOG('og:description', description);
     updateOG('og:url', fullCanonicalUrl);
 
+    // Social card for this page (public/social/). og:* uses property=, twitter:* uses name=.
+    const card = seoPage(page)?.card ?? 'home';
+    updateOG('og:image', cardImage(card, 'og'));
+    const twitter = (name: string, content: string) => {
+      let tag = document.querySelector(`meta[name="${name}"]`);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute('name', name);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', content);
+    };
+    twitter('twitter:title', title);
+    twitter('twitter:description', description);
+    twitter('twitter:image', cardImage(card, 'x'));
+
     // 5. Update / Inject JSON-LD Schema
     const existingSchemaScript = document.getElementById('route-jsonld-schema');
     if (existingSchemaScript) {
@@ -70,7 +87,7 @@ export const MetaTags: React.FC<MetaTagsProps> = ({
       script.text = JSON.stringify(schema);
       document.head.appendChild(script);
     }
-  }, [title, description, canonicalPath, schema]);
+  }, [title, description, canonicalPath, page, schema]);
 
   return null;
 };

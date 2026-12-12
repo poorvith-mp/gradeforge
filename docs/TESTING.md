@@ -6,6 +6,7 @@
 |---|---|
 | `test/calculations.test.mjs`, `formula.test.mjs` | SGPA, CGPA, target plan, percentage formulas with worked numbers |
 | `test/conversion.test.mjs` | Cross-system conversion |
+| `test/seo-pages.test.mjs` | Generated HTML, sitemap and llms.txt match `src/seo/pages.ts`; titles, canonicals, social cards, FAQ schema, worked numbers, robots.txt, hero photos |
 | `test/presets.test.mjs` | Preset shape and provenance |
 | `test/storage.compat.test.mjs` | Older saved states still load |
 | `test/share.test.mjs` | Share link encode/decode and size limits |

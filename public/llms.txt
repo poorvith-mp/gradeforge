@@ -1,0 +1,39 @@
+# GradeForge
+
+> GradeForge is a free SGPA and CGPA calculator that runs in the browser. It supports 18 grading scales (including VTU, Presidency University Bengaluru, MIT and the US 4.0 scale), converts CGPA to percentage with each university's own rule, plans a target CGPA and prints an unofficial report. It needs no account and never sends grades anywhere. Made by Poorvith M P (https://poorvithmp.com).
+
+## Calculators and guides
+- [VTU SGPA and CGPA calculator](https://gradeforge.poorvithmp.com/vtu-sgpa-calculator): Calculate your VTU SGPA and CGPA on the CBCS 10-point scale (S = 10 to F = 0) and convert CGPA to percentage with (CGPA − 0.75) × 10. Free and private.
+- [Presidency University SGPA and CGPA calculator](https://gradeforge.poorvithmp.com/presidency-university-cgpa-calculator): Calculate SGPA and CGPA for Presidency University Bengaluru on the official 10-point scale (O = 10 to F = 0). Free, private and works offline.
+- [MIT GPA calculator (5.0 scale)](https://gradeforge.poorvithmp.com/mit-gpa-calculator): Calculate your MIT GPA on the 5.0 scale (A = 5, B = 4, C = 3, D = 2, F = 0), weighted by units, the way the MIT Registrar describes it.
+- [US 4.0 GPA calculator](https://gradeforge.poorvithmp.com/us-gpa-calculator): Calculate your semester and cumulative GPA on the US 4.0 scale with plus and minus grades (A = 4.0, A- = 3.7, B+ = 3.3). Weighted by credit hours.
+- [CGPA to percentage, by university](https://gradeforge.poorvithmp.com/cgpa-to-percentage): Convert CGPA to percentage with the right rule for your university: VTU (CGPA − 0.75) × 10, CBSE × 9.5, Anna University, KTU and JNTU × 10, and Mumbai University.
+- [SGPA vs CGPA: what is the difference?](https://gradeforge.poorvithmp.com/sgpa-vs-cgpa): SGPA is one semester's grade point average. CGPA weights every semester by its credits. See both formulas with worked examples.
+
+## Core pages
+- [GradeForge | SGPA and CGPA Calculator](https://gradeforge.poorvithmp.com/): Calculate credit-weighted SGPA and CGPA with VTU, Anna University, KTU, Mumbai University, 4.0 GPA, or custom grading scales. Fast, private, browser-local.
+- [Calculator | GradeForge](https://gradeforge.poorvithmp.com/calculator): Enter subjects, credits, and grades to calculate SGPA and CGPA with VTU, Anna University, and custom scales.
+- [Formulas & Documentation | GradeForge](https://gradeforge.poorvithmp.com/docs): Detailed SGPA & CGPA mathematical formulas, university percentage conversion rules (VTU, Anna University), and FAQ.
+- [About | GradeForge](https://gradeforge.poorvithmp.com/about): Learn about GradeForge, its privacy-first browser-local architecture, and why it was built as an academic notebook for students.
+- [Support & Feedback | GradeForge](https://gradeforge.poorvithmp.com/contact): Get in touch, suggest university grading schemes, report bugs, or give feedback on GradeForge.
+
+## Formulas
+- SGPA = Σ(credits × grade point) ÷ Σ(credits), for one semester.
+- CGPA = Σ(semester SGPA × semester credits) ÷ Σ(all credits). It is not the plain average of SGPAs.
+- CGPA to percentage depends on the university: VTU (CGPA − 0.75) × 10; CBSE and central universities CGPA × 9.5; Anna University, KTU and JNTU CGPA × 10; Mumbai University 7.1 × CGPA + 11 below 7, else 7.4 × CGPA + 12.
+
+## Quick answers
+- **How is VTU SGPA calculated?** Multiply each subject's credits by its grade point (S = 10, A = 9, B = 8, C = 7, D = 6, E = 5, F = 0), add them, and divide by the total credits. For example, 97 ÷ 11 = 8.82.
+- **How do I convert VTU CGPA to percentage?** VTU uses Percentage = (CGPA − 0.75) × 10. A CGPA of 8.5 gives 77.50% and a CGPA of 7.0 gives 62.50%.
+- **What grade points does Presidency University use?** O = 10, A+ = 9, A = 8, B+ = 7, B = 6, C = 5, D = 4, and F or NP = 0.
+- **How is Presidency University SGPA calculated?** Multiply each course's credits by its grade point, add them, and divide by the total credits. For example, 97 ÷ 11 = 8.82.
+- **Is the MIT GPA out of 4.0 or 5.0?** MIT uses a 5.0 scale: A = 5, B = 4, C = 3, D = 2 and F = 0.
+- **How is MIT GPA weighted?** By units. Multiply each grade point by the subject's units, add them, and divide by the total units. For example, 168 ÷ 36 = 4.67.
+- **How do I calculate my GPA on a 4.0 scale?** Multiply each course's credit hours by its grade point, add them, and divide by the total credit hours. For example, 36.3 ÷ 10 = 3.63.
+- **What is an A- or B+ on the 4.0 scale?** An A- is 3.7, a B+ is 3.3, a B is 3.0 and a B- is 2.7.
+- **How do I convert CGPA to percentage?** Use your university's rule. VTU uses (CGPA − 0.75) × 10, CBSE uses CGPA × 9.5, and Anna University, KTU and JNTU use CGPA × 10.
+- **What is 8.5 CGPA in percentage?** It depends on the university: 77.50% at VTU, 80.75% under the CBSE 9.5 rule, 85.00% at Anna University and 74.90% at Mumbai University.
+- **What is the difference between SGPA and CGPA?** SGPA is the grade point average for one semester. CGPA is the credit-weighted average across all semesters so far.
+- **Is CGPA the average of all SGPAs?** Only if every semester has the same credits. Otherwise weight each SGPA by its credits: 8.0 over 20 credits and 9.0 over 25 credits give 8.56.
+
+Last updated: 2026-12-12

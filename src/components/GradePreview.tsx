@@ -5,8 +5,8 @@ import { ChartNoAxesColumnIncreasing, RotateCcw } from 'lucide-react';
 
 const options = [['VTU', 'vtu'], ['Presidency', 'presidency-univ'], ['MIT', 'mit-5'], ['US 4.0', 'us-4gpa']];
 const example = [1, 0, 3];
-export function GradePreview() {
-  const [id, setId] = useState('vtu');
+// The page owns the selected scale so the hero photo can follow it.
+export function GradePreview({ id, onSelect }: { id: string; onSelect: (id: string) => void }) {
   const [indices, setIndices] = useState(example);
   const scale = PRESET_GRADING_SCALES.find(item => item.id === id)!;
   const subjects = ['Mathematics', 'Programming', 'Physics'].map((name, i) => ({
@@ -15,7 +15,7 @@ export function GradePreview() {
   const result = calculateSGPA(subjects, scale);
   return <section className="sample" aria-label="Interactive example">
     <div className="switcher">{options.map(([label, key]) =>
-      <button key={key} aria-pressed={id === key} onClick={() => { setId(key); setIndices(example); }}>{label}</button>)}</div>
+      <button key={key} aria-pressed={id === key} onClick={() => { onSelect(key); setIndices(example); }}>{label}</button>)}</div>
     <div className="sample-board">
       <div className="sample-bar"><strong><ChartNoAxesColumnIncreasing size={20}/> GradeForge</strong>
         <span>Sample semester</span><button onClick={() => setIndices(example)} aria-label="Reset example"><RotateCcw size={16}/></button></div>

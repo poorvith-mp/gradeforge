@@ -2,6 +2,13 @@
 
 All notable changes to GradeForge are documented in this file.
 
+## [Unreleased]
+
+- Hero now shows a campus photo for the picked sample scale (VTU, Presidency, MIT, US 4.0) on desktop and mobile, in place of the orange gradient.
+- Header GitHub link uses the GitHub mark.
+- Added SEO pages: VTU SGPA, Presidency University CGPA, MIT GPA, US 4.0 GPA, CGPA to percentage and SGPA vs CGPA. Each has its own HTML with the page text for crawlers, FAQ schema and worked examples computed by the calculator.
+- Each page has its own Open Graph and X card. Added llms.txt, a full sitemap and AI crawler rules in robots.txt.
+
 ## [2.2.0] - 2026-12-12
 
 - Merged the guide into Docs, refreshed the app icons and improved mobile layouts in both themes.

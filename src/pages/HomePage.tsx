@@ -1,30 +1,16 @@
 import { GradePreview } from '../components/GradePreview';
-import React from 'react';
+import React, { useMemo, useState } from 'react';
+import { homeFaqs, jsonLd, landingPages, seoPage } from '../seo/pages';
+import { HeroPhotos } from '../components/HeroPhotos';
 import { siteText } from '../utils/siteContent';
 import { Link } from 'react-router-dom';
 import { MetaTags } from '../components/seo/MetaTags';
 import { ArrowRight, BookOpen, ShieldCheck, Sliders, Laptop } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'GradeForge',
-    url: 'https://gradeforge.poorvithmp.com/',
-    applicationCategory: 'EducationalApplication',
-    operatingSystem: 'Any',
-    description: 'Calculate credit-weighted SGPA and CGPA with preset or custom grading scales without a spreadsheet.',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
-    author: {
-      '@type': 'Person',
-      name: 'Poorvith M P',
-      url: 'https://poorvithmp.com',
-    },
-  };
+  const [scaleId, setScaleId] = useState('vtu');
+  const schema = useMemo(() => jsonLd(seoPage('/')!), []);
+
 
   return (
     <>
@@ -36,6 +22,7 @@ export const HomePage: React.FC = () => {
       />
 
       <main className="landing">
+        <HeroPhotos id={scaleId} />
         {/* Hero Section */}
         <section className="intro">
           <a href="#scales" className="eyebrow inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-gpblue tracking-widest uppercase mb-4">
@@ -63,11 +50,13 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        <GradePreview />
+        <GradePreview id={scaleId} onSelect={setScaleId} />
         <section id="scales" className="scale-band">
           <h2>Supported grading scales</h2>
-          <div>{['Presidency', 'VTU', 'Anna University', 'MIT', 'US 4.0', 'ECTS'].map(label => <strong key={label}>{label}</strong>)}</div>
+          <div>{[['Presidency', '/presidency-university-cgpa-calculator'], ['VTU', '/vtu-sgpa-calculator'], ['Anna University'], ['MIT', '/mit-gpa-calculator'], ['US 4.0', '/us-gpa-calculator'], ['ECTS']].map(([label, to]) =>
+            <strong key={label}>{to ? <Link to={to}>{label}</Link> : label}</strong>)}</div>
           <Link to="/docs#grading-scales">View all scales and formulas →</Link>
+          <p className="guides">{landingPages.filter(p => !p.path.includes('calculator')).map(p => <Link key={p.path} to={p.path}>{p.h1} →</Link>)}</p>
         </section>
         <h2 className="section-heading">How GradeForge works</h2>
         <section className="steps">
@@ -152,10 +141,7 @@ export const HomePage: React.FC = () => {
 
         <section className="questions">
           <h2 className="section-heading">Common questions</h2>
-          <details><summary>What is the difference between SGPA and CGPA?</summary>SGPA covers one semester. CGPA includes all semesters, weighted by the credits you entered.</details>
-          <details><summary>What happens if I leave a grade blank?</summary>The calculator leaves that subject out until you enter a grade and positive credits. A failing grade with zero points still counts.</details>
-          <details><summary>Can I move my grades to another device?</summary>Export a JSON backup from the calculator, then import that file on the other device.</details>
-          <details><summary>Can I contribute a grading scale?</summary>Yes. Include the official university table and a worked example with your contribution. <Link to="/contact">Contact the maintainer</Link>.</details>
+          {homeFaqs.map(f => <details key={f.q}><summary>{f.q}</summary>{f.a}{f.link && <> <Link to={f.link.to}>{f.link.label}</Link>.</>}</details>)}
         </section>
         <section className="closing" aria-labelledby="closing-title">
           <h2 id="closing-title">

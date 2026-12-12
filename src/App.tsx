@@ -10,6 +10,8 @@ import { AboutPage } from './pages/AboutPage';
 import { DocsPage } from './pages/DocsPage';
 import { ContactPage } from './pages/ContactPage';
 import { PrintPage } from './pages/PrintPage';
+import { LandingPage } from './pages/LandingPage';
+import { landingPages } from './seo/pages';
 
 export const App: React.FC = () => {
   return (
@@ -32,6 +34,7 @@ export const App: React.FC = () => {
                 <Route path="/docs.html" element={<Navigate to="/docs" replace />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/contact.html" element={<Navigate to="/contact" replace />} />
+                {landingPages.map(page => <Route key={page.path} path={page.path} element={<LandingPage page={page} />} />)}
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </div>

@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { siteText } from '../../utils/siteContent';
+import { landingPages } from '../../seo/pages';
 
 export function Footer() {
   if (useLocation().pathname === '/print') return null;
@@ -12,6 +13,9 @@ export function Footer() {
           <p data-cms="footer.tagline">{siteText('footer.tagline', 'Check your GPA with the grades you have.')}</p>
           <Link className="end-action" to="/calculator">Open calculator <ArrowRight size={17}/></Link>
         </div>
+        <nav aria-label="Calculators"><h3>Calculators</h3>
+          {landingPages.map(page => <Link key={page.path} to={page.path}>{page.short}</Link>)}
+        </nav>
         <nav aria-label="Resources"><h3>Resources</h3>
           <Link to="/docs">Documentation</Link><Link to="/docs#questions">Common questions</Link>
           <Link to="/docs#grading-scales">Grading scales</Link><Link to="/contact">Support</Link>

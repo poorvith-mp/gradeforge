@@ -20,6 +20,6 @@ test('GradeForge ships the approved academic identity', async () => {
   assert.deepEqual(pngSize(icon512), { width: 512, height: 512 });
   for (const page of pages) {
     assert.match(page, /rel="apple-touch-icon" href="\/apple-touch-icon\.png"/);
-    assert.match(page, /property="og:image" content="https:\/\/gradeforge\.poorvithmp\.com\/og\.png"/);
+    assert.match(page, /property="og:image" content="https:\/\/gradeforge\.poorvithmp\.com\/social\/og-[a-z]+\.png"/);
   }
 });

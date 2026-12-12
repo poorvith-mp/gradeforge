@@ -17,6 +17,9 @@
 
 **CGPA.** Credit-weighted average across semesters (`calculateOverall`).
 
+**SEO page.** A search landing page for one question (`/vtu-sgpa-calculator`, `/sgpa-vs-cgpa`). Text, FAQ and cards live in `src/seo/pages.ts`.
+- Not: a core page (Home, Calculator, Docs, About, Contact), though those get their HTML heads from the same file.
+
 **Percentage formula.** How a scale turns CGPA into a percentage; differs by university.
 - Lives in: `convertToPercentage`, `getPercentageFormula` in `src/utils/calculations.ts`.
 

@@ -2,32 +2,57 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://gradeforge.poorvithmp.com/</loc>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-12</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://gradeforge.poorvithmp.com/calculator</loc>
-    <changefreq>daily</changefreq>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://gradeforge.poorvithmp.com/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://gradeforge.poorvithmp.com/docs</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gradeforge.poorvithmp.com/about</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://gradeforge.poorvithmp.com/contact</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://gradeforge.poorvithmp.com/print</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://gradeforge.poorvithmp.com/vtu-sgpa-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gradeforge.poorvithmp.com/presidency-university-cgpa-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gradeforge.poorvithmp.com/mit-gpa-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gradeforge.poorvithmp.com/us-gpa-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gradeforge.poorvithmp.com/cgpa-to-percentage</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gradeforge.poorvithmp.com/sgpa-vs-cgpa</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>

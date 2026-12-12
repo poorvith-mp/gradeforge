@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/build-sw.mjs",
+    "seo": "node scripts/seo-pages.mjs",
+    "build": "node scripts/seo-pages.mjs && tsc && vite build && node scripts/build-sw.mjs",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test test/*.test.mjs tests/*.test.mjs"
   },
