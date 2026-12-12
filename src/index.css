@@ -11,6 +11,26 @@ h1,h2,h3{letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
 p{line-height:1.6;text-wrap:pretty}
 :focus-visible{outline:3px solid #e88a3c;outline-offset:3px}
 html { scroll-padding-top: 92px; }
+/* The site draws its own page scrollbar (ScrollBar.tsx); inner scroll areas get a thin themed one. */
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted) 55%,transparent) transparent}
+html,body{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+.scroll-track{position:fixed;top:0;right:0;bottom:0;z-index:60;width:14px;opacity:0;transition:opacity .35s}
+.scroll-track[data-active],.scroll-track:hover,.scroll-track[data-dragging]{opacity:1}
+.scroll-thumb{position:absolute;top:0;right:3px;width:6px;border-radius:6px;background:color-mix(in srgb,var(--ink) 42%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--bg) 60%,transparent);transition:width .15s,background .15s}
+.scroll-track:hover .scroll-thumb,.scroll-track[data-dragging] .scroll-thumb{width:9px;background:var(--blue)}
+@media(pointer:coarse){.scroll-track{pointer-events:none;width:8px}.scroll-thumb{width:4px;right:2px}}
+.ctx-menu{position:fixed;z-index:70;min-width:232px;padding:6px;border-radius:14px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:0 18px 50px -12px #1a0a0359,0 2px 8px #1a0a031a;color:var(--ink);font-size:14px;animation:ctx-in .12s ease-out}
+.ctx-menu [role=group]+[role=group]{border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
+.ctx-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:9px;text-align:left;font-weight:500}
+.ctx-menu button svg{color:var(--muted);flex:none}
+.ctx-menu button:is(:hover,:focus-visible){background:var(--wash);outline:none}
+.ctx-menu button:is(:hover,:focus-visible) svg{color:var(--blue)}
+.ctx-menu p{margin:6px 10px 3px;font-size:11.5px;color:var(--muted)}
+.ctx-toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,12px);opacity:0;pointer-events:none;padding:9px 16px;border-radius:10px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:550;transition:opacity .2s,transform .2s}
+.ctx-toast[data-show]{opacity:1;transform:translate(-50%,0)}
+@keyframes ctx-in{from{opacity:0;transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){.ctx-menu{animation:none}}
 button,a,select{touch-action:manipulation}
 button,select{cursor:pointer}
 button,a{transition:background .18s,opacity .18s,transform .18s}
@@ -33,6 +53,9 @@ button:active{transform:scale(.98)}
 .hero-photos picture[data-active=true]{opacity:1}
 .hero-photos img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .hero-photos:after{content:"";position:absolute;inset:0;background:linear-gradient(#050913eb,#050913b3 35%,#05091380 58%,#05091359 80%,var(--bg) 99.5%)}
+html[data-theme=light] .hero-photos{background:#3d78c4}
+html[data-theme=light] .intro p{text-shadow:0 1px 3px #0a2550d9,0 0 18px #0a2550}
+html[data-theme=light] .hero-photos:after{background:linear-gradient(#0a2550a6,#0a25507a 35%,#0a255047 58%,#0a255026 78%,var(--bg) 99.5%)}
 @media(prefers-reduced-motion:reduce){.hero-photos picture{transition:none}}
 .intro{text-align:center;padding:204px 20px 0;color:white}
 .intro .eyebrow{font:500 14px "DM Sans",sans-serif;text-transform:none;letter-spacing:-.02em;border-radius:100px;color:white;background:#ffffff14;border:1px solid #fff2;padding:7px 13px;margin-bottom:27px}
@@ -123,8 +146,11 @@ button:active{transform:scale(.98)}
  .intro p{font-size:16px;margin-bottom:26px}
  .intro>div a{font-size:14px;padding:13px 12px}
  .sample{margin-top:58px}
- .hero-photos{height:790px}
- .hero-photos img{object-position:50% 75%}
+ /* Shorter box, photo anchored at the bottom: lifts the campus above the sample card. */
+ .hero-photos{height:680px}
+ .hero-photos img{object-position:50% 100%}
+ .hero-photos:after{background:linear-gradient(#050913f0,#050913b8 34%,#05091366 58%,#05091333 84%,var(--bg) 100%)}
+ html[data-theme=light] .hero-photos:after{background:linear-gradient(#0a2550b3,#0a255080 34%,#0a25503d 58%,#0a25501a 84%,var(--bg) 100%)}
  .switcher button{padding:7px 10px;min-height:44px;font-size:13px}
  .sample-board{transform:none;border-width:3px;border-radius:20px;margin-top:20px}
  .sample-content,.steps,.features>div:last-child>div{grid-template-columns:1fr;gap:12px}

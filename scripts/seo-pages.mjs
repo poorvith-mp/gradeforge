@@ -31,9 +31,11 @@ function html(page) {
   const x = cardImage(page.card, 'x');
   const alt = `GradeForge: ${page.h1}`;
   const hero = page.scaleId && heroPhotos[page.scaleId];
-  const preload = hero ? `
-  <link rel="preload" as="image" href="/hero/${hero}-desktop.webp" media="(min-width: 761px)">
-  <link rel="preload" as="image" href="/hero/${hero}-mobile.webp" media="(max-width: 760px)">` : '';
+  // The theme defaults to the OS setting, so preload by prefers-color-scheme (night photos for dark, day for light).
+  const preload = hero ? [['desktop', '(min-width: 761px)'], ['mobile', '(max-width: 760px)']].flatMap(([size, width]) => [
+    `<link rel="preload" as="image" href="/hero/${hero}-${size}.webp" media="${width} and (prefers-color-scheme: dark)">`,
+    `<link rel="preload" as="image" href="/hero/${hero}-${size}-light.webp" media="${width} and (prefers-color-scheme: light)">`,
+  ]).map((l) => `\n  ${l}`).join('') : '';
   const ld = JSON.stringify(jsonLd(page), null, 2).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="en">

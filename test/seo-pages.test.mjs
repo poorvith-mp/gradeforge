@@ -71,8 +71,8 @@ test('sitemap lists every page, robots.txt points to it and welcomes AI crawlers
   assert.match(read('public/llms.txt'), /^# GradeForge/);
 });
 
-test('each hero scale has a desktop and a mobile photo', () => {
+test('each hero scale has desktop and mobile photos for both themes', () => {
   for (const stem of Object.values(heroPhotos)) {
-    for (const size of ['desktop', 'mobile']) assert.ok(fs.existsSync(path.join(root, `public/hero/${stem}-${size}.webp`)), `${stem}-${size}`);
+    for (const size of ['desktop', 'mobile', 'desktop-light', 'mobile-light']) assert.ok(fs.existsSync(path.join(root, `public/hero/${stem}-${size}.webp`)), `${stem}-${size}`);
   }
 });

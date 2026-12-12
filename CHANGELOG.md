@@ -6,6 +6,8 @@ All notable changes to GradeForge are documented in this file.
 
 - Hero now shows a campus photo for the picked sample scale (VTU, Presidency, MIT, US 4.0) on desktop and mobile, in place of the orange gradient.
 - Header GitHub link uses the GitHub mark.
+- Hero photos follow the theme: day shots in light mode, night shots in dark mode. On phones the campus sits higher, above the sample card.
+- The site has its own page scrollbar and right-click menu (page and link actions, theme switch). Shift + right-click and form fields keep the browser menu.
 - Added SEO pages: VTU SGPA, Presidency University CGPA, MIT GPA, US 4.0 GPA, CGPA to percentage and SGPA vs CGPA. Each has its own HTML with the page text for crawlers, FAQ schema and worked examples computed by the calculator.
 - Each page has its own Open Graph and X card. Added llms.txt, a full sitemap and AI crawler rules in robots.txt.
 

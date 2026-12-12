@@ -4,6 +4,8 @@ import { ThemeProvider } from './context/ThemeContext';
 import { GradeProvider } from './context/GradeContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
+import { ScrollBar } from './components/layout/ScrollBar';
+import { ContextMenu } from './components/layout/ContextMenu';
 import { HomePage } from './pages/HomePage';
 import { CalculatorPage } from './pages/CalculatorPage';
 import { AboutPage } from './pages/AboutPage';
@@ -39,6 +41,8 @@ export const App: React.FC = () => {
               </Routes>
             </div>
             <Footer />
+            <ScrollBar />
+            <ContextMenu />
           </div>
         </BrowserRouter>
       </GradeProvider>
