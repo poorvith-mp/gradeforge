@@ -59,7 +59,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Pages -> network first, so site modes, edited text and messages from the admin show at once.
+  // 2. Product demo loops (multi-MB WebPs) -> network only; the browser's HTTP cache keeps them.
+  if (url.pathname.startsWith('/media/') && url.pathname.endsWith('-60fps.webp')) {
+    return;
+  }
+
+  // 3. Pages -> network first, so site modes, edited text and messages from the admin show at once.
   //    The cached copy is used only when offline. A 503 (maintenance) is shown as is.
   if (event.request.mode === 'navigate' || event.request.destination === 'document') {
     event.respondWith(
@@ -74,7 +79,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Same-origin assets -> Stale-While-Revalidate
+  // 4. Same-origin assets -> Stale-While-Revalidate
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const fetchPromise = fetch(event.request).then((networkResponse) => {

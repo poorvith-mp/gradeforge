@@ -4,6 +4,7 @@ All notable changes to GradeForge are documented in this file.
 
 ## [Unreleased]
 
+- The home page shows short product demos: how it works (below the three steps), the target planner and the grade simulator (in the feature cards). They match the light or dark theme, use the mobile cut on phones, start as a still and play a 60 fps loop on fast connections, with a pause button. Slow, data-saver and reduced-motion visitors keep the still.
 - Hero now shows a campus photo for the picked sample scale (VTU, Presidency, MIT, US 4.0) on desktop and mobile, in place of the orange gradient.
 - Header GitHub link uses the GitHub mark.
 - Hero photos follow the theme: day shots in light mode, night shots in dark mode. On phones the campus sits higher, above the sample card.

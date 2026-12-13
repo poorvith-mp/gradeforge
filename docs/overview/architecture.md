@@ -42,7 +42,7 @@ User input ──► GradeContext (GradeState) ──► utils/calculations.ts �
 | `siteContent.ts` | Reads text published from the admin, with today's text as fallback |
 
 ## Offline
-`scripts/build-sw.mjs` runs after `vite build`, injects built assets and a build hash into `dist/sw.js`. `src/sw/strategies.ts` caches same-origin requests and lets cross-origin ones go straight to the network. Navigations are cache-first, so a visitor with the service worker installed sees the cached HTML (and its published text or mode) until the next build.
+`scripts/build-sw.mjs` runs after `vite build`, injects built assets and a build hash into `dist/sw.js`. `src/sw/strategies.ts` caches same-origin requests and lets cross-origin ones go straight to the network. The demo loops (`/media/*-60fps.webp`) are never put in the service worker cache. Navigations are cache-first, so a visitor with the service worker installed sees the cached HTML (and its published text or mode) until the next build.
 
 ## Styling
 Tailwind CSS 3, `src/index.css`, light and dark themes (`ThemeContext`), lucide icons.

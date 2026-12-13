@@ -288,9 +288,6 @@ dialog.setup{margin:auto;padding:0;color:var(--ink);background:var(--paper);widt
  .switcher button{padding-inline:7px}
  .nav-tools{gap:0}
 }
-.grade-bars{display:flex;gap:4%;height:66px;align-items:end}
-.grade-bars i{height:100%;flex:1;border-radius:4px 4px 0 0;background:#f7c7a8}
-.grade-bars i:last-child{background:#bd410d}
 .features .mini{padding:7%;gap:8px}
 .mini-line{display:flex;justify-content:space-between;gap:6px;padding-top:10px;border-top:1px solid #eee4dd;font-size:14px;letter-spacing:-.02em}
 .mini-line b{color:#ad4213;font-weight:600}
@@ -444,3 +441,17 @@ body:has(.notice[open]){overflow:hidden}
 .setup .setup-error{margin-top:14px;color:var(--red);font-weight:600}
 .notice button:focus-visible{outline:3px solid var(--gold)}
 @media(max-width:480px){.print-view article header>div:last-child{display:grid;gap:6px}}
+
+/* Product demos: the still shows at once, the 60 fps loop fades in over it (src/components/DemoLoop.tsx). */
+.demo-loop{position:relative;display:grid;margin:0}
+.demo-loop>picture{grid-area:1/1}
+.demo-loop img{display:block;width:100%;height:auto}
+.demo-loop-motion{opacity:0;transition:opacity .35s ease}
+.demo-loop[data-ready] .demo-loop-motion{opacity:1}
+.demo-loop-toggle{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:#1c1410b3;color:#fff;backdrop-filter:blur(6px);opacity:.75;transition:opacity .2s}
+.demo-loop-toggle:is(:hover,:focus-visible){opacity:1}
+.demo-loop-toggle:focus-visible{outline:2px solid #ff8845;outline-offset:2px}
+.steps-demo{width:min(1080px,92%);margin:-80px auto 0;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 24px #39180512}
+.features>div:last-child>div>div:has(.feature-demo){height:auto;padding:32px 0}
+.features .feature-demo{width:min(70%,340px);border-radius:18px;overflow:hidden;box-shadow:0 22px 38px -15px #60290955}
+@media(max-width:760px){.steps-demo{margin-top:-40px}.features .feature-demo{width:82%;margin-block:20px}}

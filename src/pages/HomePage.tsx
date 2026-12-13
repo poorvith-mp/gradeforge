@@ -1,11 +1,12 @@
 import { GradePreview } from '../components/GradePreview';
+import { DemoLoop } from '../components/DemoLoop';
 import React, { useMemo, useState } from 'react';
 import { homeFaqs, jsonLd, landingPages, seoPage } from '../seo/pages';
 import { HeroPhotos } from '../components/HeroPhotos';
 import { siteText } from '../utils/siteContent';
 import { Link } from 'react-router-dom';
 import { MetaTags } from '../components/seo/MetaTags';
-import { ArrowRight, BookOpen, ShieldCheck, Sliders, Laptop } from 'lucide-react';
+import { ArrowRight, BookOpen, ShieldCheck } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
   const [scaleId, setScaleId] = useState('vtu');
@@ -84,6 +85,7 @@ export const HomePage: React.FC = () => {
             </p>
           </article>
         </section>
+        <DemoLoop demo="02-how-it-works" className="steps-demo" alt="Choose VTU and add three courses. The semester GPA is 97 grade points divided by 11 credits, or 8.82." />
 
         {/* Feature Highlights Bento */}
         <section className="features">
@@ -99,7 +101,7 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-6 border border-gpline bg-paper space-y-2">
               <div className="w-9 h-9 flex items-center justify-center bg-gpwash text-gpblue mb-3">
-                <div className="mini"><Sliders size={26}/><strong>8.50 CGPA</strong><small>Target · 40 credits left</small><div className="grade-bars" aria-hidden="true">{[31,46,39,62,73,70,90,98].map((height,i) => <i key={i} style={{height:height + '%'}}/>)}</div></div>
+                <DemoLoop demo="04-target-cgpa" compact className="feature-demo" alt="With 40 credits at 7.50, averaging 8.50 for the next 40 credits reaches a CGPA of 8.00." />
               </div>
               <h3 className="text-lg font-serif font-bold text-ink m-0"><span data-cms="home.features.1.title">{siteText('home.features.1.title', 'Plan for a target GPA')}</span></h3>
               <p className="text-gpmuted text-xs sm:text-sm leading-relaxed m-0">
@@ -119,7 +121,7 @@ export const HomePage: React.FC = () => {
 
             <div className="p-6 border border-gpline bg-paper space-y-2">
               <div className="w-9 h-9 flex items-center justify-center bg-gpwash text-gpblue mb-3">
-                <div className="mini"><Laptop size={26}/><strong>A+   →   9 pts</strong><small>Presidency University</small><div className="mini-line">O <b>10 points</b></div><div className="mini-line">A <b>8 points</b></div></div>
+                <DemoLoop demo="03-grade-simulator" compact className="feature-demo" alt="Changing the Physics grade from C to A raises the VTU semester GPA from 8.82 to 9.36." />
               </div>
               <h3 className="text-lg font-serif font-bold text-ink m-0"><span data-cms="home.features.3.title">{siteText('home.features.3.title', 'Use your grading system')}</span></h3>
               <p className="text-gpmuted text-xs sm:text-sm leading-relaxed m-0">
