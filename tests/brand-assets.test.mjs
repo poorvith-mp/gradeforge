@@ -23,3 +23,17 @@ test('GradeForge ships the approved academic identity', async () => {
     assert.match(page, /property="og:image" content="https:\/\/gradeforge\.poorvithmp\.com\/social\/og-[a-z]+\.png"/);
   }
 });
+
+test('the README shows the same logo and cover the site ships', async () => {
+  const [readmeLogo, siteLogo, readmeCover, siteCover, readme] = await Promise.all([
+    readFile(new URL('../docs/assets/logo.svg', import.meta.url), 'utf8'),
+    readFile(new URL('../public/logo-mark.svg', import.meta.url), 'utf8'),
+    readFile(new URL('../docs/assets/cover.png', import.meta.url)),
+    readFile(new URL('../public/social/og-home.png', import.meta.url)),
+    readFile(new URL('../README.md', import.meta.url), 'utf8'),
+  ]);
+  assert.equal(readmeLogo.replace(/\r\n/g, '\n').trim(), siteLogo.replace(/\r\n/g, '\n').trim());
+  assert.ok(readmeCover.equals(siteCover), 'docs/assets/cover.png must be a copy of public/social/og-home.png');
+  assert.match(readme, /docs\/assets\/logo\.svg/);
+  assert.match(readme, /docs\/assets\/cover\.png/);
+});
