@@ -4,6 +4,7 @@ All notable changes to GradeForge are documented in this file.
 
 ## [Unreleased]
 
+- Added `/favicon.ico` (16, 32 and 48 px) and a 32 px PNG icon link on every page. Scrapers that skip SVG icons, such as Product Hunt and favicon services, now get the current logo. `/favicon.ico` used to return the HTML page.
 - The home page shows short product demos: how it works (below the three steps), the target planner and the grade simulator (in the feature cards). They match the light or dark theme, use the mobile cut on phones, start as a still and play a 60 fps loop on fast connections, with a pause button. Slow, data-saver and reduced-motion visitors keep the still.
 - Hero now shows a campus photo for the picked sample scale (VTU, Presidency, MIT, US 4.0) on desktop and mobile, in place of the orange gradient.
 - Header GitHub link uses the GitHub mark.

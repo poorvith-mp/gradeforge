@@ -47,6 +47,8 @@ function html(page) {
   <meta name="description" content="${esc(page.description)}">
   <meta name="theme-color" content="#2b150d">
   <link rel="canonical" href="${url}">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">

@@ -14,12 +14,18 @@ test('GradeForge ships the approved academic identity', async () => {
   assert.match(logo.toString(), /<title[^>]*>GradeForge logo<\/title>/);
   assert.match(cover.toString(), /Calculate SGPA and CGPA without a spreadsheet\./);
   assert.deepEqual(pngSize(favicon), { width: 32, height: 32 });
+  const ico = await asset('favicon.ico');
+  assert.equal(ico.readUInt16LE(2), 1, 'favicon.ico is an icon file');
+  assert.deepEqual([0, 1, 2].map((i) => ico[6 + 16 * i]), [16, 32, 48]);
   assert.deepEqual(pngSize(apple), { width: 180, height: 180 });
   assert.deepEqual(pngSize(og), { width: 1200, height: 630 });
   assert.deepEqual(pngSize(icon192), { width: 192, height: 192 });
   assert.deepEqual(pngSize(icon512), { width: 512, height: 512 });
   for (const page of pages) {
     assert.match(page, /rel="apple-touch-icon" href="\/apple-touch-icon\.png"/);
+    // Scrapers (Product Hunt, favicon services) that skip SVG icons need the .ico and PNG.
+    assert.match(page, /<link rel="icon" href="\/favicon\.ico" sizes="48x48">/);
+    assert.match(page, /<link rel="icon" href="\/favicon\.png" sizes="32x32" type="image\/png">/);
     assert.match(page, /property="og:image" content="https:\/\/gradeforge\.poorvithmp\.com\/social\/og-[a-z]+\.png"/);
   }
 });
